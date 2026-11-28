@@ -50,9 +50,9 @@ func _input(event):
 		rotation_vector.x = clamp(rotation_vector.x,-90,90)
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
-			follow_distance = min(follow_distance + 0.1 , 5.0)
+			follow_distance = min(follow_distance + 0.05 , 5.0)
 		if event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-			follow_distance = max(follow_distance - 0.1, 0.7)
+			follow_distance = max(follow_distance - 0.05, 0.7)
 		
 ## Function for dropping the picked up object.
 func drop_held_object():
@@ -79,8 +79,6 @@ func handle_object_holding():
 	if Input.is_action_just_pressed("Interact"):
 		if held_object != null:
 			drop_held_object()
-			follow_distance = 1.3
-			follow_speed = 8.0
 		elif raycast.is_colliding():
 			handle_interactions(raycast.get_collider())
 	
