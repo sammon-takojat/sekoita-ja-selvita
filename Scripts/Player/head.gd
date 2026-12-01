@@ -112,6 +112,9 @@ func handle_interactions(body):
 	if held_object and held_object.has_signal("drop_object"):
 		if not held_object.is_connected("drop_object", _on_drop_object):
 			held_object.drop_object.connect(_on_drop_object, CONNECT_ONE_SHOT)
+	if held_object and held_object.has_signal("pick_up_object"):
+		if not held_object.is_connected("pick_up_object", _on_pick_up_object):
+			held_object.pick_up_object.connect(_on_pick_up_object)
 
 ## Function shows prompts and instructions for player.
 ##
@@ -176,3 +179,9 @@ func handle_use(body):
 ## A helper function that removes the held object from the hand.
 func _on_drop_object():
 	held_object = null
+
+func _on_pick_up_object(object: Node3D):
+	print("PICK UP OBJECT")
+	held_object = object
+	held_object.reset()
+	held_object.reparent(hand)

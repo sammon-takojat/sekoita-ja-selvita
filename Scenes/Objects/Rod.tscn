@@ -1,18 +1,76 @@
 [gd_scene format=3 uid="uid://c2ypk0urkfe5w"]
 
+[ext_resource type="Script" uid="uid://jkdnnefrel4j" path="res://Scenes/Objects/rod.gd" id="1_qcf0o"]
 [ext_resource type="ArrayMesh" uid="uid://bkrghdcrotsyu" path="res://Assets/Models/glass_rod.glb" id="1_vbdhd"]
 [ext_resource type="Material" uid="uid://cr0qvh5vccs5m" path="res://Assets/Materials/glass.tres" id="2_wj0k3"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_obwj0"]
 size = Vector3(0.016, 0.302, 0.016)
 
-[node name="GlassRod" type="RigidBody3D" unique_id=1332309341 groups=["hand", "pickable"]]
-continuous_cd = true
+[sub_resource type="Animation" id="Animation_wj0k3"]
+resource_name = "RESET"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimPivot:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=761944837]
-mesh = ExtResource("1_vbdhd")
-surface_material_override/0 = ExtResource("2_wj0k3")
+[sub_resource type="Animation" id="Animation_qcf0o"]
+resource_name = "stir"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimPivot:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 3.1415927, -1.3962634), Vector3(0, 0, -1.3962634), Vector3(0, -2.5673792, -1.3962634)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lxa4e"]
+_data = {
+&"RESET": SubResource("Animation_wj0k3"),
+&"stir": SubResource("Animation_qcf0o")
+}
+
+[node name="GlassRod" type="RigidBody3D" unique_id=1332309341 node_paths=PackedStringArray("anim_player", "anim_pivot") groups=["hand", "pickable"]]
+continuous_cd = true
+script = ExtResource("1_qcf0o")
+anim_player = NodePath("AnimationPlayer")
+anim_pivot = NodePath("AnimPivot")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=33819350]
-transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 1.3582408e-05, 0, 0)
+transform = Transform3D(-2.9802322e-08, -1, 0, 1, -2.9802322e-08, 0, 0, 0, 1, 1.3582408e-05, 0, 0)
 shape = SubResource("BoxShape3D_obwj0")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1902925762]
+libraries/ = SubResource("AnimationLibrary_lxa4e")
+
+[node name="AnimPivot" type="Node3D" parent="." unique_id=998259602]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="AnimPivot" unique_id=761944837]
+mesh = ExtResource("1_vbdhd")
+surface_material_override/0 = ExtResource("2_wj0k3")
