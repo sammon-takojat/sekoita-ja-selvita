@@ -15,12 +15,12 @@ points = PackedVector3Array(-0.89295465, 0.12719999, -0.09653638, -0.6356857, 5.
 [node name="Stand" unique_id=2068621740 instance=ExtResource("1_uwixx")]
 script = ExtResource("2_c47fr")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cylinder_001" parent_id_path=PackedInt32Array(191627294) index="0" unique_id=747128878]
+[node name="StaticBody3D" type="StaticBody3D" parent="Cylinder_001" parent_id_path=PackedInt32Array(1567543468) index="0" unique_id=747128878]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cylinder_001/StaticBody3D" index="0" unique_id=1268336678]
 shape = SubResource("ConvexPolygonShape3D_uwixx")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Plane" parent_id_path=PackedInt32Array(174902695) index="0" unique_id=53554414]
+[node name="StaticBody3D" type="StaticBody3D" parent="Plane" parent_id_path=PackedInt32Array(842835130) index="0" unique_id=53554414]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Plane/StaticBody3D" index="0" unique_id=1764284496]
 shape = SubResource("ConvexPolygonShape3D_c47fr")
@@ -30,3 +30,6 @@ shape = SubResource("ConvexPolygonShape3D_bpnuj")
 
 [node name="Ring" type="Node3D" parent="." index="2" unique_id=1873553738]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08571607, 0.35848495, 0.021111619)
+
+[node name="Base" type="Node3D" parent="." index="3" unique_id=1682478500]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08829038, 0.09718968, 0.03519644)

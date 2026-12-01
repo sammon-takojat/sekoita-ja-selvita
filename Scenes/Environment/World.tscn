@@ -45,7 +45,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.56105113, -0.06857276, -0.
 [node name="Player" parent="." unique_id=230790486 instance=ExtResource("1_5cjrv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4149265, 0.90788496, 0.19412482)
 
-[node name="Beaker" parent="." unique_id=76055100 instance=ExtResource("10_kn06e")]
+[node name="Beaker" parent="." unique_id=76055100 groups=["hand"] instance=ExtResource("10_kn06e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.201499, 1.1248764, -4.018691)
 pH = 1.0
 fill_amount_ml = 200.0
@@ -56,7 +56,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8322325, 1.0287955, -3.695
 [node name="spoon" parent="." unique_id=2005104949 instance=ExtResource("5_p70al")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.2076735, 1.026705, -3.8772936)
 
-[node name="Beaker2" parent="." unique_id=1685037594 instance=ExtResource("10_kn06e")]
+[node name="Beaker2" parent="." unique_id=1685037594 groups=["hand"] instance=ExtResource("10_kn06e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3807697, 1.1248763, -3.9367328)
 content = "suolahappo"
 pH = 11.0
@@ -80,7 +80,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.9
 [node name="WaterBottle" parent="." unique_id=1130363050 groups=["hand"] instance=ExtResource("11_w5xhi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.58779764, 1.1050766, -3.9754343)
 
-[node name="Beaker3" parent="." unique_id=1311886783 instance=ExtResource("10_kn06e")]
+[node name="Beaker3" parent="." unique_id=1311886783 groups=["hand"] instance=ExtResource("10_kn06e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9588037, 1.1248763, -4.2324805)
 fill_amount_ml = 100.0
 
@@ -99,7 +99,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.5
 [node name="Spatula" parent="." unique_id=508627173 instance=ExtResource("7_y7y61")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.504376, 1.0252016, -4.146829)
 
-[node name="Beaker4" parent="." unique_id=1108983618 instance=ExtResource("10_kn06e")]
+[node name="Beaker4" parent="." unique_id=1108983618 groups=["hand"] instance=ExtResource("10_kn06e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6469603, 1.1120663, -4.303058)
 content = "Vesi"
 pH = 4.0
