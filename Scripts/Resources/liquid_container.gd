@@ -22,7 +22,7 @@ signal remove_beaker_from_stand
 
 func _ready():
 	var fill_percent = fill_amount_ml / MAX_FILL_ML
-	self.mass = lerp(0.0, MAX_FILL_ML/1000, fill_percent) + EMPTY_MASS
+	self.mass = lerp(0.0, MAX_FILL_ML/1000.0, fill_percent) + EMPTY_MASS
 	var liquid := Liquid.new()
 	liquid.initialize(fill_amount_ml, pH, MAX_FILL_ML, mesh)
 	reagent = liquid
@@ -64,8 +64,8 @@ func add_powder(incoming: Powder) -> float:
 	if liquid == null:
 		return 0.0
 	var dissolved := liquid.dissolve_powder(incoming)
-	fill_amount_ml = liquid._fill_amount_ml
-	mass = EMPTY_MASS + (liquid.get_total_mass_g() / 1000.0)
+	fill_amount_ml = liquid.get_fill_amount()
+	mass = EMPTY_MASS + (liquid.get_total_contents_mass_g() / 1000.0)
 	emit_signal("mass_changed")
 	return dissolved
 	

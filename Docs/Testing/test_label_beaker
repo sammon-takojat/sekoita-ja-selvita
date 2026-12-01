@@ -1,0 +1,9 @@
+# Dekantteri lasin sisällön nimeäminen
+
+User story: Käyttäjänä näen miä ainetta astia sisältää.
+Hyväksymiskriteerit: Kun pelaaja kohdistaa näkymän nestettä sisältävään astiaan, ponnahtaa nesteen etiketti näkyville.
+
+Testasin ominaisuutta manuaalisesti staging-palvelimella.  
+Pelaajana, kun katsoin dekantteria näin nimen joka oli laitettu editorissa, pystyin myös vaihtamaan nimeä painamalla f.
+
+Testaaja: Dominic Nygård
