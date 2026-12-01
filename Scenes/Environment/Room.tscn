@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://dehqyao5f42n0" path="res://Scenes/Environment/FumeHood.tscn" id="3_qjn7t"]
 [ext_resource type="Material" uid="uid://cd8qhl70f7njt" path="res://Assets/Materials/wall.tres" id="3_uj218"]
 [ext_resource type="LightmapGIData" uid="uid://6o4slj2rc6pe" path="res://Scenes/Environment/Room.lmbake" id="7_qjn7t"]
+[ext_resource type="PackedScene" uid="uid://djfbl76444j4" path="res://Scenes/Environment/Window.tscn" id="8_otlre"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_j464w"]
 size = Vector3(15, 2, 20)
@@ -216,6 +217,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.488283, 1.5018082, 0)
 
 [node name="CSGBakedMeshInstance3D" type="MeshInstance3D" parent="EastWall" unique_id=656790434]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7400203, -0.0017089844, 0.002090454)
+material_override = ExtResource("3_uj218")
 mesh = SubResource("ArrayMesh_qjn7t")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="EastWall" unique_id=798638640]
@@ -238,6 +240,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.511717, 1.4813328, 0)
 
 [node name="CSGBakedMeshInstance3D" type="MeshInstance3D" parent="WestWall" unique_id=620253402]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.76226234, -0.0017089844, 0.002090454)
+material_override = ExtResource("3_uj218")
 mesh = SubResource("ArrayMesh_qjn7t")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="WestWall" unique_id=407132874]
@@ -296,3 +299,21 @@ transform = Transform3D(-2.6226834e-08, 0, -0.6, 0, 0.6, 0, 0.6, 0, -2.6226834e-
 bounce_indirect_energy = 0.72
 interior = true
 light_data = ExtResource("7_qjn7t")
+
+[node name="window" parent="." unique_id=2012029961 instance=ExtResource("8_otlre")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -7.74, 2.5, 0)
+
+[node name="window2" parent="." unique_id=1788984102 instance=ExtResource("8_otlre")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -7.74, 2.5, -6)
+
+[node name="window3" parent="." unique_id=1253506577 instance=ExtResource("8_otlre")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -7.74, 2.5, 6)
+
+[node name="window4" parent="." unique_id=1640608133 instance=ExtResource("8_otlre")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.75, 2.48, 0)
+
+[node name="window5" parent="." unique_id=1567648578 instance=ExtResource("8_otlre")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.74, 2.48, 6)
+
+[node name="window6" parent="." unique_id=64304160 instance=ExtResource("8_otlre")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.75, 2.48, -6)
