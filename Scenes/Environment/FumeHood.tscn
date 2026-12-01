@@ -1,0 +1,196 @@
+[gd_scene format=3 uid="uid://dehqyao5f42n0"]
+
+[ext_resource type="PackedScene" uid="uid://dgbafgudrvq2i" path="res://Assets/Models/FumeHood.glb" id="1_x24cf"]
+[ext_resource type="Material" uid="uid://dutode6g1obrh" path="res://Assets/Materials/wood.tres" id="2_uhuul"]
+[ext_resource type="Script" uid="uid://bt2ovimx8le7n" path="res://Scripts/Items/FumeHood/fume_hood.gd" id="2_wjqph"]
+[ext_resource type="Script" uid="uid://fdmh4hf6mlct" path="res://Scripts/Items/FumeHood/lower_glass.gd" id="3_wjqph"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pnl04"]
+albedo_color = Color(1, 1, 1, 0.15686275)
+roughness = 0.07
+refraction_enabled = true
+refraction_scale = 0.0
+
+[sub_resource type="GDScript" id="GDScript_uhuul"]
+script/source = "extends MeshInstance3D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_uhuul"]
+points = PackedVector3Array(0.9700374, 10.141653, 1.0971498, -1, 2.2480464, -1, -0.93643755, 2.0088463, -1.06355, -0.93643755, 2.0088463, 1.0971498, 1.0971498, 9.25163, -1.06355, -0.93643755, 3.6615193, -1.06355, -1.06355, 3.1528208, 1.0971498, 0.71581256, 9.632955, -1.06355, 1.0971498, 9.25163, 1.0971498, -0.55510026, 3.1528208, -1.06355, 0.71581256, 9.632955, 1.0971498, -0.80932516, 2.2635937, 1.0971498, 0.9700374, 10.141653, -1.06355, -1.06355, 3.1528208, -1.06355, -0.55510026, 5.059445, 1.0971498, 0.5887001, 7.345802, 1.0971498, 0.842925, 10.014279, -1.06355, -0.55510026, 3.1528208, 1.0971498, -0.80932516, 2.2635937, -1.06355, 0.5887001, 7.345802, -1.06355, -0.55510026, 5.059445, -1.06355, 0.842925, 10.014279, 1.0971498, -0.93643755, 3.6615193, 1.0971498)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uajjx"]
+albedo_color = Color(1, 1, 1, 0.15686275)
+roughness = 0.07
+refraction_enabled = true
+refraction_scale = 0.0
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_wjqph"]
+points = PackedVector3Array(0.9880439, 3.666265, 0.9880439, -1, 0.22815932, -1, -0.97224563, 0.18046927, -1.0275762, -0.97224563, 0.18046927, 1.0130618, -1.0275762, 1.0630801, 1.0130618, 0.8474696, 3.5989885, -1.0275762, 1.0130618, 2.937462, -1.0275762, -1.0275762, 1.0630801, -1.0275762, 1.0130618, 2.937462, 1.0130618, 0.8474696, 3.5989885, 1.0130618, -0.69659173, 0.5114051, -1.0275762, -0.42073807, 0.8976121, 1.0130618, 0.98548555, 3.6618404, -1, 0.020308167, 2.4963293, 1.0130618, -0.91711485, 1.2282026, -1.0275762, 0.51668495, 2.2206647, -1.0275762, -0.8619841, 0.29101145, 1.0130618, -1, 0.22815932, 0.98548555, 0.9577312, 3.7095306, -1.0275762, 0.020308167, 2.4963293, -1.0275762, 0.51668495, 2.2206647, 1.0130618, -0.91711485, 1.2282026, 1.0130618, 0.9577312, 3.7095306, 1.0130618, -0.8619841, 0.29101145, -1.0275762, 0.9026004, 2.771994, 1.0130618, -0.69659173, 0.5114051, 1.0130618, 0.9026004, 2.771994, -1.0275762, -0.42073807, 0.8976121, -1.0275762, 0.35109285, 2.937462, 1.0130618)
+
+[sub_resource type="Animation" id="Animation_uhuul"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("lowerGlass:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.40779608, 2.794509, 0.0016668439)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("handle:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.77156115, 1.8432798, 0.0014626955)]
+}
+
+[sub_resource type="Animation" id="Animation_wjqph"]
+resource_name = "close"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("handle:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.5749315, 3.3590493, 0.0014626953), Vector3(0.673, 2.601, 0.001)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("lowerGlass:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.2111665, 4.310278, 0.0016668438), Vector3(0.309, 3.552, 0.002)]
+}
+
+[sub_resource type="Animation" id="Animation_x24cf"]
+resource_name = "open"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("lowerGlass:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.40779608, 2.794509, 0.0016668439), Vector3(0.2111665, 4.310278, 0.0016668438)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("handle:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.77156115, 1.8432798, 0.0014626955), Vector3(0.5749315, 3.3590493, 0.0014626953)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_uhuul"]
+_data = {
+&"RESET": SubResource("Animation_uhuul"),
+&"halfwaydown": SubResource("Animation_wjqph"),
+&"open": SubResource("Animation_x24cf")
+}
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_k2oyj"]
+size = Vector3(1.7624512, 2.4301147, 3.7314453)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wkjni"]
+size = Vector3(1.6599121, 5.854553, 0.25341797)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1wfn8"]
+size = Vector3(0.20996094, 5.9139404, 3.8234863)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yutu1"]
+size = Vector3(1.5249023, 0.18115234, 3.9118652)
+
+[node name="FumeHood" unique_id=2083019472 instance=ExtResource("1_x24cf")]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0)
+script = ExtResource("2_wjqph")
+
+[node name="handle" parent="." index="2" unique_id=1969278774]
+transform = Transform3D(0.07661248, 7.49145e-10, 0.010597631, 0.010597631, -1.08829985e-08, -0.07661248, 3.188752e-11, 1.8170236, -4.6323714e-10, 0.77156115, 1.8432798, 0.0014626955)
+
+[node name="lowerGlass" parent="." index="3" unique_id=1587474298]
+transform = Transform3D(-4.04685e-08, 0.03565245, 0, -0.92581135, -1.5584181e-09, 0, 0, 0, 1.8033179, 0.40779608, 2.794509, 0.0016668439)
+surface_material_override/0 = SubResource("StandardMaterial3D_pnl04")
+script = SubResource("GDScript_uhuul")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="lowerGlass" index="0" unique_id=1328397074 node_paths=PackedStringArray("parent")]
+script = ExtResource("3_wjqph")
+parent = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="lowerGlass/StaticBody3D" index="0" unique_id=1435615127]
+transform = Transform3D(1, 0, 0, -2.2737368e-13, 1.0000001, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_uhuul")
+
+[node name="table" parent="." index="4" unique_id=1808528173]
+surface_material_override/0 = ExtResource("2_uhuul")
+
+[node name="upperGlass" parent="." index="5" unique_id=678965710]
+surface_material_override/0 = SubResource("StandardMaterial3D_uajjx")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="upperGlass" index="0" unique_id=674893888]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="upperGlass/StaticBody3D" index="0" unique_id=1275648412]
+transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_wjqph")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="6" unique_id=1246951923]
+libraries/ = SubResource("AnimationLibrary_uhuul")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="7" unique_id=874113082]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=186932955]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 0.018676728, 0.71505725, 0.018066365)
+shape = SubResource("BoxShape3D_k2oyj")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D" index="1" unique_id=32424435]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, -0.013305631, 2.4272761, 1.8379786)
+shape = SubResource("BoxShape3D_wkjni")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="StaticBody3D" index="2" unique_id=2068339098]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, -0.013305631, 2.427276, -1.7958477)
+shape = SubResource("BoxShape3D_wkjni")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="StaticBody3D" index="3" unique_id=326855659]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, -0.8764265, 2.4569695, 0.026489373)
+shape = SubResource("BoxShape3D_1wfn8")
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="StaticBody3D" index="4" unique_id=2057827808]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, -0.21459004, 5.3749256, 0.029907221)
+shape = SubResource("BoxShape3D_yutu1")

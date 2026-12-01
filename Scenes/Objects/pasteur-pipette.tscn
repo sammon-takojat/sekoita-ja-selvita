@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://bns0g1yp8sxjy"]
+
+[ext_resource type="ArrayMesh" uid="uid://ca2qtmo1ss0as" path="res://Assets/Models/pasteur-pipette.glb" id="1_cvwdy"]
+[ext_resource type="Script" uid="uid://b6dub8xby0c5v" path="res://Scripts/Items/PasteurPipette/pasteur_pipette.gd" id="1_sak04"]
+[ext_resource type="Shader" uid="uid://c420kic421m2g" path="res://Shaders/liquid.gdshader" id="3_injpa"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i2cf7"]
+transparency = 4
+albedo_color = Color(1.4954206, 1.4954206, 1.4954206, 0.6313726)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i2cf7"]
+size = Vector3(0.006, 0.15, 0.006)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ij1eh"]
+render_priority = 0
+shader = ExtResource("3_injpa")
+shader_parameter/coeff = Vector2(0, 0)
+shader_parameter/vel = 0.0
+shader_parameter/bounds_center = Vector3(0, 0, 0)
+shader_parameter/bounds_half_extent = Vector3(0, 0, 0)
+shader_parameter/liquid_color = Color(0.4, 0.4, 0.4, 1)
+shader_parameter/foam_color = Color(0.9, 0.9, 0.9, 1)
+shader_parameter/foam_line = 0.2
+shader_parameter/fill_amount = 0.5550000263625
+shader_parameter/size = Vector2(1, 1)
+shader_parameter/scale = 1.0
+shader_parameter/wave_intensity = 0.05
+shader_parameter/HasBubbles = true
+shader_parameter/AlwaysBubbles = false
+shader_parameter/BubbleStrength = 0.5
+shader_parameter/BubbleMask = 0.5
+shader_parameter/BubbleSpeed = Vector2(3, 3)
+
+[node name="Pasteur-pipette" type="RigidBody3D" unique_id=436470815 node_paths=PackedStringArray("mesh") groups=["hand", "pickable"]]
+mass = 0.01
+continuous_cd = true
+script = ExtResource("1_sak04")
+mesh = NodePath("MeshInstance3D2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=719203356]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+mesh = ExtResource("1_cvwdy")
+surface_material_override/0 = SubResource("StandardMaterial3D_i2cf7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1429896631]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -1.3969839e-09, 0.021507919, 0)
+shape = SubResource("BoxShape3D_i2cf7")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=328193746]
+transform = Transform3D(1.95, 0, 0, 0, 1.95, 0, 0, 0, 1.95, 0, 0, 0)
+mesh = ExtResource("1_cvwdy")
+surface_material_override/0 = SubResource("ShaderMaterial_ij1eh")
