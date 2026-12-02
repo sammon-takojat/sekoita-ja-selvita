@@ -22,7 +22,7 @@ func use(object_in_los: Node3D, _collision_point: Vector3) -> void:
 	
 	anim_player.play("stir")
 	
-	reparent(object_in_los)
+	collision_layer = 0
 	collision_mask = 0
 	global_position = object_in_los.global_position
 	freeze = true
@@ -31,12 +31,12 @@ func use(object_in_los: Node3D, _collision_point: Vector3) -> void:
 	var parent_node = object_in_los
 
 
-func _stop(_anim_name: String) -> void:
-	anim_player.play("RESET")
-	pick_up_object.emit(self)
+func _stop(anim_name: String) -> void:
+	if anim_name == "stir":
+		anim_player.play("RESET")
+		pick_up_object.emit(self)
 
 func reset():
-	freeze = false
-	reparent(world_scene.get_child(0), true)
+	reparent(world_scene.get_child(0))
+	collision_layer = 1 << 2
 	collision_mask = 1
-	print("RESET")

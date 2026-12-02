@@ -182,6 +182,6 @@ func _on_drop_object():
 
 func _on_pick_up_object(object: Node3D):
 	print("PICK UP OBJECT")
-	held_object = object
-	held_object.reset()
-	held_object.reparent(hand)
+
+	print(object)
+	handle_interactions(object)
