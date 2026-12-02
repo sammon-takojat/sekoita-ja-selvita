@@ -107,6 +107,7 @@ func handle_interactions(body):
 		held_object = body
 		held_object.collision_layer = (1 << 1)
 		held_object.collision_mask = 1
+		print("PICKED UP")
 	elif body.name == "FumeHoodStatic":
 		body.get_parent().get_parent().toggle_window()
 	if held_object and held_object.has_signal("drop_object"):
@@ -185,3 +186,4 @@ func _on_pick_up_object(object: Node3D):
 
 	print(object)
 	handle_interactions(object)
+	object.global_position = hand.global_position

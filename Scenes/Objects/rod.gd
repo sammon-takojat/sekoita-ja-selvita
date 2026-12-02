@@ -17,18 +17,17 @@ func _ready() -> void:
 func use(object_in_los: Node3D, _collision_point: Vector3) -> void:
 	if not object_in_los:
 		return
-	
-	drop_object.emit()
-	
-	anim_player.play("stir")
-	
-	collision_layer = 0
-	collision_mask = 0
-	global_position = object_in_los.global_position
-	freeze = true
-
-	
-	var parent_node = object_in_los
+	for child in object_in_los.get_children():
+		if child.name == "StirPoint":
+			drop_object.emit()
+			
+			anim_player.play("stir")
+			
+			collision_layer = 0
+			collision_mask = 0
+			global_position = child.global_position
+			freeze = true
+			
 
 
 func _stop(anim_name: String) -> void:
@@ -37,6 +36,5 @@ func _stop(anim_name: String) -> void:
 		pick_up_object.emit(self)
 
 func reset():
-	reparent(world_scene.get_child(0))
 	collision_layer = 1 << 2
 	collision_mask = 1
