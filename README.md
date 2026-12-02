@@ -1,6 +1,6 @@
 # Sekoita ja selvitä
 
-## Demo
+## Demot
 
 [Välidemo syksy 2026](https://drive.proton.me/urls/S0JM6DAFCR#1HIL3JEMqxJp)
 
@@ -10,7 +10,8 @@ Sekoita ja selvitä tulee olemaan opetuspeli Helsingin yliopiston farmasian tied
 
 ## Linkkejä
 
-[Koepelattava peli staging-palvelimella](https://excaperoom-ohtu-s2026-pharm-sim.ext.okd-cs-test-0.k8s.cs.helsinki.fi/)  
+[Koepelattava peli julkaisupalvelimella](sekoita-ja-selvita.ext.okd-cs-test-0.k8s.cs.helsinki.fi)  
+[Staging-palvelin](sekoita-ja-selvita-staging.ext.okd-cs-test-0.k8s.cs.helsinki.fi)  
 [Backlog](https://drive.proton.me/urls/ZQD2XHHWKC#GbkSLRRsKr5N)  
 [OneNote muistiinpanot](https://helsinkifi-my.sharepoint.com/:o:/g/personal/pisapisa_ad_helsinki_fi/IgCs2YqwUDaNQbAolsbqtTVbAeoCNj4NVOvTqRNLHykcqyU)  
 [Definition of Done](Docs/DoD.md)  
@@ -21,7 +22,6 @@ Sekoita ja selvitä tulee olemaan opetuspeli Helsingin yliopiston farmasian tied
 Käytämme pelin kehitykseen [Godot](https://godotengine.org/) pelimoottoria ja kehitysympäristöä, ohjelmointikielenä käytämme Godotin GDScriptiä.  
 Testaukseen käytämme Godotin [GdUnit4](https://github.com/godot-gdunit-labs/gdUnit4) lisäosaa.  
 Mallinnukseen käytämme [Blenderiä](https://www.blender.org/)
-
 
 ## Pelaamisen ohjeet
 
