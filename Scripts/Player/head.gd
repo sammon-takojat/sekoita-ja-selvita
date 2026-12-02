@@ -107,11 +107,15 @@ func handle_interactions(body):
 		held_object = body
 		held_object.collision_layer = (1 << 1)
 		held_object.collision_mask = 1
+		print("PICKED UP")
 	elif body.name == "FumeHoodStatic":
 		body.get_parent().get_parent().toggle_window()
 	if held_object and held_object.has_signal("drop_object"):
 		if not held_object.is_connected("drop_object", _on_drop_object):
 			held_object.drop_object.connect(_on_drop_object, CONNECT_ONE_SHOT)
+	if held_object and held_object.has_signal("pick_up_object"):
+		if not held_object.is_connected("pick_up_object", _on_pick_up_object):
+			held_object.pick_up_object.connect(_on_pick_up_object)
 
 ## Function shows prompts and instructions for player.
 ##
@@ -176,3 +180,10 @@ func handle_use(body):
 ## A helper function that removes the held object from the hand.
 func _on_drop_object():
 	held_object = null
+
+func _on_pick_up_object(object: Node3D):
+	print("PICK UP OBJECT")
+
+	print(object)
+	handle_interactions(object)
+	object.global_position = hand.global_position
