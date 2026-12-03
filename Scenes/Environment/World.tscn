@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://d0hx8maqo7hrt" path="res://Scenes/Objects/Stand.tscn" id="14_jy0m3"]
 [ext_resource type="PackedScene" uid="uid://be0ei6y8u2xrn" path="res://Scenes/Objects/FilterPaper.tscn" id="15_obwj0"]
 [ext_resource type="PackedScene" uid="uid://d7elm226jgeh" path="res://Scenes/UI/UI.tscn" id="17_hgi6u"]
+[ext_resource type="PackedScene" uid="uid://dtoem3sqn16jl" path="res://Scenes/Objects/Bowl.tscn" id="19_0xsra"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_bxk4y"]
 panorama = ExtResource("1_0xdd7")
@@ -114,3 +115,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5759413, 1.0964637, -4.089
 
 [node name="FilterPaper" parent="." unique_id=1717466956 groups=["hand"] instance=ExtResource("15_obwj0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8720913, 1.1750336, -4.0933084)
+
+[node name="Bowl" parent="." unique_id=1064812808 instance=ExtResource("19_0xsra")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18897843, 1.0911282, -3.9175692)
