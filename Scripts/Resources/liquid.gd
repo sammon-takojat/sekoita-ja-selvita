@@ -125,9 +125,6 @@ func add_liquid(other: Liquid) -> float:
 	
 	_fill_amount_ml += accepted_amount
 	_net_h_moles += transferred_moles
-	
-	other._fill_amount_ml -= accepted_amount
-	other._net_h_moles -= transferred_moles
 
 	for i in range(other._weak_species.size() - 1, -1, -1):
 		var sp := other._weak_species[i]
@@ -135,14 +132,9 @@ func add_liquid(other: Liquid) -> float:
 		sp.moles -= moved
 		if moved > 0.0:
 			_merge_weak_species(moved, sp.pka, sp.is_base)
-		if sp.moles <= 1e-12:
-			other._weak_species.remove_at(i)
 
 	update_pH()
-	other.update_pH()
-	
 	update_visual()
-	other.update_visual()
 	
 	return accepted_amount
 

@@ -51,7 +51,8 @@ func add_liquid(liquid: Liquid):
 	var accepted_ml: float = reagent.add_liquid(liquid)
 	calculate_mass(liquid._fill_amount_ml)
 	fill_amount_ml = reagent._fill_amount_ml
-	
+	return accepted_ml
+
 func remove_liquid(amount_ml: float) -> Liquid:
 	var removed: Liquid = reagent.remove_liquid(amount_ml)
 	if removed != null:
@@ -78,9 +79,7 @@ func use(object_in_los: Node3D, _collision_point: Vector3) -> void:
 	var parent_node = object_in_los
 	
 	while parent_node != null:
-		print("Parent node: ", parent_node)
 		if parent_node.has_method("get_base_position") and !parent_node.beaker:
-			print("Setting beaker: ", parent_node.beaker)
 			var target_pos = parent_node.get_base_position()
 			parent_node.set_container(container)
 			drop_object.emit()
@@ -90,12 +89,10 @@ func use(object_in_los: Node3D, _collision_point: Vector3) -> void:
 			container.global_rotation = Vector3(0, 0, 0)
 			return
 		elif parent_node.has_method("get_base_position") and parent_node.beaker != null and parent_node.funnel != null:
-			print("Setting liquid beaker: ", parent_node.beaker)
-			print("Setting liquid funnel: ", parent_node.funnel)
-			var removed_liquid = container.remove_liquid(fill_amount_ml)
-			print("Removed liquid: ", removed_liquid)
-			parent_node.beaker.add_liquid(removed_liquid)
+			var allowed_amount = parent_node.beaker.add_liquid(reagent)
+			container.remove_liquid(allowed_amount)
 			return
+
 		parent_node = parent_node.get_parent()
 		
 
