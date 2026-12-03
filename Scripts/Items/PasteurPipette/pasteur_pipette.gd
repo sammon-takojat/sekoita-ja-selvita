@@ -23,3 +23,7 @@ func use(object_in_los, collision_point : Vector3) -> void:
 		if !liquid:
 			return
 		object_in_los.changeColor(liquid._pH, collision_point)
+
+
+func reload() -> void:
+	liquid = null
