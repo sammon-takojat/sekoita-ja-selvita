@@ -34,7 +34,10 @@ func _physics_process(delta: float) -> void:
 func reload() -> void:
 	if liquid == null:
 		return
+	
+	liquid = null
+	if !particle:
+		return
 		
 	particle.global_position = some_position
 	particle.emitting = true
-	liquid = null
