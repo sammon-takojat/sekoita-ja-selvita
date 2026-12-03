@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://be0ei6y8u2xrn" path="res://Scenes/Objects/FilterPaper.tscn" id="15_obwj0"]
 [ext_resource type="PackedScene" uid="uid://d7elm226jgeh" path="res://Scenes/UI/UI.tscn" id="17_hgi6u"]
 [ext_resource type="PackedScene" uid="uid://dtoem3sqn16jl" path="res://Scenes/Objects/Bowl.tscn" id="19_0xsra"]
+[ext_resource type="PackedScene" uid="uid://443duf8cic4a" path="res://Scenes/Objects/sugarcontainer.tscn" id="20_bxk4y"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_bxk4y"]
 panorama = ExtResource("1_0xdd7")
@@ -119,3 +120,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8720913, 1.1750336, -4.093
 [node name="Bowl" parent="." unique_id=1064812808 instance=ExtResource("19_0xsra")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18897843, 1.0911282, -3.9175692)
 fill_amount_ml = 200.0
+
+[node name="Sugarcontainer" parent="." unique_id=1324087991 instance=ExtResource("20_bxk4y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1966398, 1.0908664, -3.9274442)
