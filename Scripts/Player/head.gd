@@ -182,8 +182,5 @@ func _on_drop_object():
 	held_object = null
 
 func _on_pick_up_object(object: Node3D):
-	print("PICK UP OBJECT")
-
-	print(object)
 	handle_interactions(object)
 	object.global_position = hand.global_position

@@ -89,10 +89,6 @@ func use(object_in_los: Node3D, _collision_point: Vector3) -> void:
 			container.global_rotation = Vector3(0, 0, 0)
 			return
 		elif parent_node.has_method("get_base_position") and parent_node.beaker != null and parent_node.funnel != null:
-			#var removed_liquid = container.remove_liquid(fill_amount_ml)
-			#print("removed old:", removed_liquid)
-			#var added_liquid = parent_node.beaker.add_liquid(removed_liquid)
-			#print("added old:", added_liquid)
 			var allowed_amount = parent_node.beaker.add_liquid(reagent)
 			container.remove_liquid(allowed_amount)
 			return
