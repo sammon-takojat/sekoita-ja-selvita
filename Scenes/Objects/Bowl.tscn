@@ -1,10 +1,13 @@
 [gd_scene format=4 uid="uid://dtoem3sqn16jl"]
 
 [ext_resource type="PackedScene" uid="uid://beyc0p58b6li6" path="res://Assets/Models/Bowl.glb" id="1_y5iyn"]
+[ext_resource type="Script" uid="uid://b6xgd6wi0srv5" path="res://Scripts/Resources/liquid_container.gd" id="2_irooq"]
+[ext_resource type="Shader" uid="uid://c420kic421m2g" path="res://Shaders/liquid.gdshader" id="3_3goal"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_irooq"]
+albedo_color = Color(0.601223, 0.601223, 0.60122275, 1)
 metallic = 1.0
-roughness = 0.35
+roughness = 0.66
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_3df3j"]
 _surfaces = [{
@@ -41,7 +44,36 @@ shadow_mesh = SubResource("ArrayMesh_3df3j")
 [sub_resource type="BoxShape3D" id="BoxShape3D_wddei"]
 size = Vector3(0.39712763, 0.20760548, 0.39712763)
 
-[node name="Bowl" unique_id=1064812808 groups=["pickable"] instance=ExtResource("1_y5iyn")]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3goal"]
+render_priority = 0
+shader = ExtResource("3_3goal")
+shader_parameter/coeff = Vector2(0, 0)
+shader_parameter/vel = 0.0
+shader_parameter/bounds_center = Vector3(0, 0, 0)
+shader_parameter/bounds_half_extent = Vector3(0, 0, 0)
+shader_parameter/liquid_color = Color(1, 1, 1, 1)
+shader_parameter/foam_color = Color(0.9, 0.9, 0.9, 1)
+shader_parameter/foam_line = 0.0
+shader_parameter/fill_amount = 0.0
+shader_parameter/size = Vector2(1, 1)
+shader_parameter/scale = 1.0
+shader_parameter/wave_intensity = 0.05
+shader_parameter/HasBubbles = true
+shader_parameter/AlwaysBubbles = false
+shader_parameter/BubbleStrength = 0.5
+shader_parameter/BubbleMask = 0.5
+shader_parameter/BubbleSpeed = Vector2(3, 3)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_olh5e"]
+material = SubResource("ShaderMaterial_3goal")
+top_radius = 2.389
+bottom_radius = 0.782
+height = 2.1902928
+
+[node name="Bowl" unique_id=1064812808 node_paths=PackedStringArray("mesh") groups=["pickable"] instance=ExtResource("1_y5iyn")]
+script = ExtResource("2_irooq")
+MAX_FILL_ML = 500.0
+mesh = NodePath("Liquidmesh")
 
 [node name="Roundcube" parent="." index="0" unique_id=1684156397]
 mesh = SubResource("ArrayMesh_3goal")
@@ -49,3 +81,7 @@ mesh = SubResource("ArrayMesh_3goal")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." index="1" unique_id=1864395755]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1622906e-06, 0.10354107, -1.2814999e-06)
 shape = SubResource("BoxShape3D_wddei")
+
+[node name="Liquidmesh" type="MeshInstance3D" parent="." index="2" unique_id=1964876941]
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 0, 0.108760305, 0)
+mesh = SubResource("CylinderMesh_olh5e")
