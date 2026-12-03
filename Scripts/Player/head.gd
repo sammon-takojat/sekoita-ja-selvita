@@ -107,7 +107,6 @@ func handle_interactions(body):
 		held_object = body
 		held_object.collision_layer = (1 << 1)
 		held_object.collision_mask = 1
-		print("PICKED UP")
 	elif body.name == "FumeHoodStatic":
 		body.get_parent().get_parent().toggle_window()
 	if held_object and held_object.has_signal("drop_object"):
@@ -164,7 +163,7 @@ func handle_inputs():
 		if raycast.is_colliding():
 			handle_use(raycast.get_collider())
 	if Input.is_action_just_pressed("Reload"):
-		if held_object.has_method("reload"):
+		if held_object and held_object.has_method("reload"):
 			held_object.reload()
 
 ## Handler for environment interactions.
@@ -185,8 +184,5 @@ func _on_drop_object():
 	held_object = null
 
 func _on_pick_up_object(object: Node3D):
-	print("PICK UP OBJECT")
-
-	print(object)
 	handle_interactions(object)
 	object.global_position = hand.global_position
