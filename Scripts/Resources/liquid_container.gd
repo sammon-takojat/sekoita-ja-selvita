@@ -26,7 +26,7 @@ func _ready():
 	var liquid := Liquid.new()
 	liquid.initialize(fill_amount_ml, pH, MAX_FILL_ML, mesh)
 	reagent = liquid
-	
+
 func calculate_mass(amount_ml: float):
 	fill_amount_ml = clamp(
 		fill_amount_ml + amount_ml,
@@ -41,7 +41,7 @@ func calculate_mass(amount_ml: float):
 		fill_percent
 	)
 	emit_signal("mass_changed")
-	
+
 func add_reagent(amount_ml: float, molarity: float, is_base: bool):
 	reagent.add_reagent(amount_ml, molarity, is_base)
 	
@@ -72,29 +72,35 @@ func add_powder(incoming: Powder) -> float:
 	
 func is_liquid() -> bool:
 	return true
-	
+
 func use(object_in_los: Node3D, _collision_point: Vector3) -> void:	
 	if object_in_los == null:
 		return
 	var parent_node = object_in_los
-	
-	while parent_node != null:
-		if parent_node.has_method("get_base_position") and !parent_node.beaker:
-			var target_pos = parent_node.get_base_position()
-			parent_node.set_container(container)
-			drop_object.emit()
-			container.reparent(parent_node)
-			container.freeze = true
-			container.global_position = target_pos
-			container.global_rotation = Vector3(0, 0, 0)
-			return
-		elif parent_node.has_method("get_base_position") and parent_node.beaker != null and parent_node.funnel != null:
-			var allowed_amount = parent_node.beaker.add_liquid(reagent)
-			container.remove_liquid(allowed_amount)
+
+	while not parent_node.has_node("Base"):
+		parent_node = parent_node.get_parent()
+		if parent_node == null:
 			return
 
-		parent_node = parent_node.get_parent()
-		
+	if not parent_node.beaker:
+		var base = parent_node.find_child("Base")
+		container.reparent(parent_node)
+		container.collision_mask = 0
+		container.global_position = base.get_hold_position()
+		container.global_rotation = Vector3(0, 0, 0)
+		container.freeze = true
+
+		if object_in_los is Stand:
+			object_in_los.set_container(container)
+
+		drop_object.emit()
+		return
+
+	if parent_node.beaker != null and parent_node.funnel != null:
+		var allowed_amount = parent_node.beaker.add_liquid(reagent)
+		container.remove_liquid(allowed_amount)
+		return
 
 func reset():
 	remove_beaker_from_stand.emit(container)
