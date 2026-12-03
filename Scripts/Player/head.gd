@@ -162,6 +162,9 @@ func handle_inputs():
 	if Input.is_action_just_pressed("Use"):
 		if raycast.is_colliding():
 			handle_use(raycast.get_collider())
+	if Input.is_action_just_pressed("Reload"):
+		if held_object and held_object.has_method("reload"):
+			held_object.reload()
 
 ## Handler for environment interactions.
 ## If player interacts with fume hood the function calls the appropriate
