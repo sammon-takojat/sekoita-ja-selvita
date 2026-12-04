@@ -35,6 +35,7 @@ func _stop(anim_name: String) -> void:
 	if anim_name == "stir":
 		anim_player.play("RESET")
 		pick_up_object.emit(self)
+		freeze = false
 
 func reset():
 	collision_layer = 1 << 2
