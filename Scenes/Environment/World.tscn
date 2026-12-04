@@ -46,7 +46,7 @@ environment = SubResource("Environment_5nsto")
 [node name="Room" parent="." unique_id=166548899 instance=ExtResource("12_3c8se")]
 
 [node name="Player" parent="." unique_id=230790486 instance=ExtResource("1_5cjrv")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4149265, 0.90788496, 0.19412482)
+transform = Transform3D(-9.934766e-08, 0, 1, 0, 1, 0, -1, 0, -9.934766e-08, 3.287603, 0.90788496, -6.757708)
 
 [node name="Beaker" parent="." unique_id=76055100 groups=["hand"] instance=ExtResource("10_kn06e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.201499, 1.194086, -4.018691)
@@ -128,3 +128,9 @@ fill_amount_ml = 200.0
 
 [node name="Sugarcontainer" parent="." unique_id=1324087991 instance=ExtResource("20_bxk4y")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1966398, 1.0908664, -3.9274442)
+initial_mass_g = 400.0
+density_g_per_ml = 0.8
+is_strong = false
+powder_color = Color(1, 1, 1, 1)
+MAX_FILL_ML = 1000.0
+EMPTY_MASS = 0.2
