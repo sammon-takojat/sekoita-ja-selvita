@@ -27,6 +27,8 @@ var sens = 0.12 ## Sensitivity of mouse movement
 
 func _ready():
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	rotation_vector.x = head.rotation_degrees.x
+	rotation_vector.y = player.rotation_degrees.y
 
 func _process(_delta):
 	head.rotation_degrees.x = rotation_vector.x
