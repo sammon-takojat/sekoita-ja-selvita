@@ -25,4 +25,5 @@ func use(object_in_los: Node3D, _collision_point: Vector3) -> void:
 
 func reset():
 	filter.reparent(world_scene.get_child(0))
+	filter.freeze = false
 	filter.collision_mask = 1
