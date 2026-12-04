@@ -13,14 +13,17 @@ func use(object_in_los: Node3D, _collision_point: Vector3) -> void:
 	if object_in_los is not Funnel:
 		return
 	
-	filter.reparent(object_in_los)
-	filter.collision_mask = 0
-	filter.global_position = object_in_los.hold_point.global_position
-	filter.global_rotation = object_in_los.global_rotation
-	filter.freeze = true
+	if object_in_los.has_node("Holder"):
+		var holder = object_in_los.find_child("Holder")
+		filter.reparent(object_in_los)
+		filter.collision_mask = 0
+		filter.global_position = holder.get_hold_position()
+		filter.global_rotation = object_in_los.global_rotation
+		filter.freeze = true
 	
-	drop_object.emit()
+		drop_object.emit()
 
 func reset():
 	filter.reparent(world_scene.get_child(0))
+	filter.freeze = false
 	filter.collision_mask = 1

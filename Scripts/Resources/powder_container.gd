@@ -1,6 +1,7 @@
 class_name PowderContainer
 extends RigidBody3D
 
+@export var content : String
 @export var initial_mass_g: float = 100.0
 @export var molar_mass: float = 40.0
 @export var density_g_per_ml: float = 1.0

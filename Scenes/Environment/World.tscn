@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://ccojhkcos43g1"]
 
+[ext_resource type="Texture2D" uid="uid://duwwx6i2rxenb" path="res://Assets/Environments/horn-koppe_spring_4k.exr" id="1_0xdd7"]
 [ext_resource type="PackedScene" uid="uid://dodpev3657a8c" path="res://Scenes/Player/Player.tscn" id="1_5cjrv"]
 [ext_resource type="PackedScene" uid="uid://y5m6i88xx7s4" path="res://Scenes/Objects/pH-paper.tscn" id="2_j0p05"]
 [ext_resource type="PackedScene" uid="uid://bns0g1yp8sxjy" path="res://Scenes/Objects/pasteur-pipette.tscn" id="3_5nsto"]
@@ -10,7 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://buquofvaax58p" path="res://Scenes/Objects/BeakerLiquid.tscn" id="10_kn06e"]
 [ext_resource type="PackedScene" uid="uid://ui8xi7bokueq" path="res://Scenes/Objects/Scale.tscn" id="10_ti1bm"]
 [ext_resource type="PackedScene" uid="uid://lliiln0k2438" path="res://Scenes/Objects/WaterBottle.tscn" id="11_w5xhi"]
-[ext_resource type="PackedScene" uid="uid://b6gjdmiam8olr" path="res://Scenes/Environment/Room.tscn" id="12_3c8se"]
+[ext_resource type="PackedScene" uid="uid://b17qm2erp461s" path="res://Scenes/Environment/Room.tscn" id="12_3c8se"]
 [ext_resource type="PackedScene" uid="uid://cmi3mgufo3psc" path="res://Scenes/Objects/Funnel.tscn" id="12_bwjft"]
 [ext_resource type="PackedScene" uid="uid://dqjebp0rip0hc" path="res://Scenes/Objects/dekstrometorfaanihydrobromidi.tscn" id="12_bwjxt"]
 [ext_resource type="PackedScene" uid="uid://cdirtdw8j4ap7" path="res://Scenes/Objects/MeasuringCylinder.scn" id="13_bwjtt"]
@@ -18,17 +19,19 @@
 [ext_resource type="PackedScene" uid="uid://be0ei6y8u2xrn" path="res://Scenes/Objects/FilterPaper.tscn" id="15_obwj0"]
 [ext_resource type="PackedScene" uid="uid://d7elm226jgeh" path="res://Scenes/UI/UI.tscn" id="17_hgi6u"]
 [ext_resource type="PackedScene" uid="uid://dfogcwsryjmfq" path="res://Scenes/Environment/kylpyamme.tscn" id="18_0xdd7"]
+[ext_resource type="PackedScene" uid="uid://dtoem3sqn16jl" path="res://Scenes/Objects/Bowl.tscn" id="19_0xsra"]
+[ext_resource type="PackedScene" uid="uid://443duf8cic4a" path="res://Scenes/Objects/sugarcontainer.tscn" id="20_bxk4y"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_5cjrv"]
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_bxk4y"]
+panorama = ExtResource("1_0xdd7")
 
-[sub_resource type="Sky" id="Sky_j0p05"]
-sky_material = SubResource("ProceduralSkyMaterial_5cjrv")
+[sub_resource type="Sky" id="Sky_0xsra"]
+sky_material = SubResource("PanoramaSkyMaterial_bxk4y")
 
 [sub_resource type="Environment" id="Environment_5nsto"]
 background_mode = 2
-sky = SubResource("Sky_j0p05")
+sky = SubResource("Sky_0xsra")
+sky_rotation = Vector3(0, 0, -0.017453292)
 glow_enabled = true
 
 [node name="World" type="Node3D" unique_id=1422076585]
@@ -41,80 +44,88 @@ shadow_enabled = true
 environment = SubResource("Environment_5nsto")
 
 [node name="Room" parent="." unique_id=166548899 instance=ExtResource("12_3c8se")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.56105113, -0.06857276, -0.13939571)
 
 [node name="Player" parent="." unique_id=230790486 instance=ExtResource("1_5cjrv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4149265, 0.90788496, 0.19412482)
 
 [node name="Beaker" parent="." unique_id=76055100 groups=["hand"] instance=ExtResource("10_kn06e")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.201499, 1.1248764, -4.018691)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.201499, 1.194086, -4.018691)
 pH = 1.0
 fill_amount_ml = 200.0
 
 [node name="Microspoon" parent="." unique_id=371284041 instance=ExtResource("6_p70al")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8322325, 1.0287955, -3.6953464)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8322325, 1.1195256, -3.6953464)
 
 [node name="spoon" parent="." unique_id=2005104949 instance=ExtResource("5_p70al")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.2076735, 1.026705, -3.8772936)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.2076735, 1.1109201, -3.8772936)
 
 [node name="Beaker2" parent="." unique_id=1685037594 groups=["hand"] instance=ExtResource("10_kn06e")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3807697, 1.1248763, -3.9367328)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3807697, 1.1864612, -3.9367328)
 content = "suolahappo"
 pH = 11.0
 fill_amount_ml = 200.0
 
 [node name="Pasteur-pipette" parent="." unique_id=436470815 instance=ExtResource("3_5nsto")]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -3.9715767, 1.0291997, -4.1782722)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -4.201686, 1.100724, -4.1782722)
 
 [node name="pH-paper" parent="." unique_id=2062769386 instance=ExtResource("2_j0p05")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.8257456, 1.0190481, -4.204327)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.8257456, 1.1430899, -4.204327)
 axis_lock_angular_x = true
 axis_lock_angular_y = true
 axis_lock_angular_z = true
 
 [node name="GlassRod" parent="." unique_id=1332309341 instance=ExtResource("9_7yo87")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.581128, 1.028181, -3.9488103)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.581128, 1.1155181, -3.9488103)
 
 [node name="Scale" parent="." unique_id=358667536 instance=ExtResource("10_ti1bm")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.9024556, 1.0555997, -4.16649)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.9024556, 1.164555, -4.043863)
 
 [node name="WaterBottle" parent="." unique_id=1130363050 groups=["hand"] instance=ExtResource("11_w5xhi")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.58779764, 1.1050766, -3.9754343)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.58779764, 1.0967108, -3.9754343)
 
 [node name="Beaker3" parent="." unique_id=1311886783 groups=["hand"] instance=ExtResource("10_kn06e")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9588037, 1.1248763, -4.2324805)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9588037, 1.1948626, -4.2324805)
 fill_amount_ml = 100.0
 
-[node name="Node3D" parent="." unique_id=455590915 groups=["hand", "pickable"] instance=ExtResource("12_bwjxt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.352067, 1.065882, -4.3269987)
+[node name="PowderBottle" parent="." unique_id=455590915 groups=["pickable"] instance=ExtResource("12_bwjxt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.352067, 1.1266787, -4.2318625)
+mass = 0.025
 
 [node name="MeasuringCylinder" parent="." unique_id=1479036736 instance=ExtResource("13_bwjtt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.650722, 1.0231998, -4.0603285)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.650722, 1.1267945, -4.0603285)
 fill_amount_ml = 500.0
 
 [node name="Stand" parent="." unique_id=2068621740 instance=ExtResource("14_jy0m3")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.5843823, 1.0231998, -9.610417)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.5843823, 1.1027855, -9.610417)
 
 [node name="UI" parent="." unique_id=569653143 instance=ExtResource("17_hgi6u")]
 
 [node name="Spatula" parent="." unique_id=508627173 instance=ExtResource("7_y7y61")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.504376, 1.0252016, -4.146829)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.504376, 1.1139591, -4.0506306)
 
 [node name="Beaker4" parent="." unique_id=1108983618 groups=["hand"] instance=ExtResource("10_kn06e")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6469603, 1.1120663, -4.303058)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6469603, 1.1898141, -4.303058)
 content = "Vesi"
 pH = 7.0
 
-[node name="Beaker5" parent="." unique_id=1471965788 instance=ExtResource("10_kn06e")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5447345, 1.1120663, -4.303058)
+[node name="Beaker5" parent="." unique_id=1471965788 groups=["hand"] instance=ExtResource("10_kn06e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5447345, 1.1880656, -4.303058)
 content = "Sokerivesi"
 pH = 7.0
 
 [node name="Funnel" parent="." unique_id=828524975 groups=["hand"] instance=ExtResource("12_bwjft")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5759413, 1.0222938, -4.089229)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5759413, 1.0964637, -4.089229)
 
 [node name="FilterPaper" parent="." unique_id=1717466956 groups=["hand"] instance=ExtResource("15_obwj0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8720913, 1.0472938, -4.244259)
 
 [node name="Kylpyamme" parent="." unique_id=1612839551 instance=ExtResource("18_0xdd7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.912208, 1.095422, -9.618334)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8720913, 1.1750336, -4.0933084)
+
+[node name="Bowl" parent="." unique_id=1064812808 instance=ExtResource("19_0xsra")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18897843, 1.0911282, -3.9175692)
+fill_amount_ml = 200.0
+
+[node name="Sugarcontainer" parent="." unique_id=1324087991 instance=ExtResource("20_bxk4y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1966398, 1.0908664, -3.9274442)

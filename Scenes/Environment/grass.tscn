@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://gqbreudln8qy"]
+
+[ext_resource type="PackedScene" uid="uid://cqm6551obd5a" path="res://Assets/Environments/Grass.glb" id="1_d2g5e"]
+
+[node name="Grass" unique_id=1939751020 instance=ExtResource("1_d2g5e")]
