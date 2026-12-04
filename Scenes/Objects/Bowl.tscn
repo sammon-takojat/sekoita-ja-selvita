@@ -85,3 +85,6 @@ shape = SubResource("BoxShape3D_wddei")
 [node name="Liquidmesh" type="MeshInstance3D" parent="." index="2" unique_id=1964876941]
 transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 0, 0.108760305, 0)
 mesh = SubResource("CylinderMesh_olh5e")
+
+[node name="StirPoint" type="Marker3D" parent="." index="3" unique_id=2023312037]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17400122, 0)
