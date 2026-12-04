@@ -91,8 +91,8 @@ func use(object_in_los: Node3D, _collision_point: Vector3) -> void:
 		container.global_rotation = Vector3(0, 0, 0)
 		container.freeze = true
 
-		if object_in_los is Stand:
-			object_in_los.set_container(container)
+		if parent_node.has_method("set_container"):
+			parent_node.set_container(container)
 
 		drop_object.emit()
 		return
@@ -105,4 +105,5 @@ func use(object_in_los: Node3D, _collision_point: Vector3) -> void:
 func reset():
 	remove_beaker_from_stand.emit(container)
 	container.reparent(world_scene.get_child(0))
+	container.freeze = false
 	container.collision_mask = 1

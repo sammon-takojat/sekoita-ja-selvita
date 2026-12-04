@@ -30,8 +30,8 @@ func use(object_in_los: Node3D, _collision_point: Vector3) -> void:
 	funnel.global_rotation = Vector3(0, 0, 0)
 	funnel.freeze = true
 	
-	if object_in_los is Stand:
-		object_in_los.set_funnel(funnel)
+	if parent_node.has_method("set_funnel"):
+		parent_node.set_funnel(funnel)
 	
 	drop_object.emit()
 	
@@ -52,4 +52,5 @@ func use(object_in_los: Node3D, _collision_point: Vector3) -> void:
 func reset():
 	remove_funnel_from_stand.emit()
 	funnel.reparent(world_scene.get_child(0))
+	funnel.freeze = false
 	funnel.collision_mask = 1
