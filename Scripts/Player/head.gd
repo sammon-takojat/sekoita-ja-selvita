@@ -162,10 +162,18 @@ func handle_inputs():
 	if Input.is_action_just_pressed("Use"):
 		if raycast.is_colliding():
 			handle_use(raycast.get_collider())
+	if !held_object:
+		return
+		
+		
 	if Input.is_action_just_pressed("Reload"):
-		if held_object and held_object.has_method("reload"):
+		if held_object.has_method("reload"):
 			held_object.reload()
-
+	if Input.is_action_just_pressed("toggle_hand_group"):
+		if held_object.is_in_group("hand"):
+			held_object.remove_from_group("hand")
+		else:
+			held_object.add_to_group("hand")
 ## Handler for environment interactions.
 ## If player interacts with fume hood the function calls the appropriate
 ## function in fume hoods script. Handles also assigning content for liquid container.
