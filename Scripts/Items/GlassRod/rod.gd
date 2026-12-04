@@ -26,6 +26,7 @@ func use(object_in_los: Node3D, _collision_point: Vector3) -> void:
 			collision_layer = 0
 			collision_mask = 0
 			global_position = child.global_position
+			global_rotation = Vector3(0, 0, 0)
 			freeze = true
 			
 
