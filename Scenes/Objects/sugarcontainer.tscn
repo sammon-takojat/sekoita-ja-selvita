@@ -95,11 +95,11 @@ script = ExtResource("2_am8qo")
 content = "Sokeri"
 mesh = NodePath("powder_mesh")
 
-[node name="Cylinder" parent="." index="0" unique_id=1094460303]
+[node name="Cylinder" parent="." index="0" unique_id=1451641050]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0.10575098, 0)
 mesh = SubResource("ArrayMesh_am8qo")
 
-[node name="Cylinder_001" parent="." index="1" unique_id=556526869]
+[node name="Cylinder_001" parent="." index="1" unique_id=1635713859]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0.10449803, 0)
 mesh = SubResource("ArrayMesh_qlhwc")
 

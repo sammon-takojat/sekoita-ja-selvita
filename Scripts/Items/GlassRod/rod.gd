@@ -26,6 +26,7 @@ func use(object_in_los: Node3D, _collision_point: Vector3) -> void:
 			collision_layer = 0
 			collision_mask = 0
 			global_position = child.global_position
+			global_rotation = Vector3(0, 0, 0)
 			freeze = true
 			await get_tree().create_timer(2.0).timeout
 			anim_player.stop()
@@ -36,6 +37,7 @@ func _stop(anim_name: String) -> void:
 	if anim_name == "stir":
 		anim_player.play("RESET")
 		pick_up_object.emit(self)
+		freeze = false
 
 func reset():
 	collision_layer = 1 << 2

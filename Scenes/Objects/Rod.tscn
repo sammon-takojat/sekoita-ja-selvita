@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c2ypk0urkfe5w"]
 
-[ext_resource type="Script" uid="uid://jkdnnefrel4j" path="res://Scenes/Objects/rod.gd" id="1_qcf0o"]
+[ext_resource type="Script" uid="uid://jkdnnefrel4j" path="res://Scripts/Items/GlassRod/rod.gd" id="1_qcf0o"]
 [ext_resource type="ArrayMesh" uid="uid://bkrghdcrotsyu" path="res://Assets/Models/glass_rod.glb" id="1_vbdhd"]
 [ext_resource type="Material" uid="uid://cr0qvh5vccs5m" path="res://Assets/Materials/glass.tres" id="2_wj0k3"]
 

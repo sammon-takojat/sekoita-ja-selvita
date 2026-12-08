@@ -66,9 +66,9 @@ shader_parameter/BubbleSpeed = Vector2(3, 3)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_olh5e"]
 material = SubResource("ShaderMaterial_3goal")
-top_radius = 2.389
-bottom_radius = 0.782
-height = 2.1902928
+top_radius = 1.8479335
+bottom_radius = 0.2409336
+height = 1.9264795
 
 [node name="Bowl" unique_id=1064812808 node_paths=PackedStringArray("mesh") groups=["pickable"] instance=ExtResource("1_y5iyn")]
 script = ExtResource("2_irooq")
@@ -76,12 +76,16 @@ MAX_FILL_ML = 500.0
 mesh = NodePath("Liquidmesh")
 
 [node name="Roundcube" parent="." index="0" unique_id=1684156397]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0, 0.10489932, 0)
 mesh = SubResource("ArrayMesh_3goal")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." index="1" unique_id=1864395755]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1622906e-06, 0.10354107, -1.2814999e-06)
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 1.1622906e-06, 0.10354107, -1.2814999e-06)
 shape = SubResource("BoxShape3D_wddei")
 
 [node name="Liquidmesh" type="MeshInstance3D" parent="." index="2" unique_id=1964876941]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 0, 0.108760305, 0)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 0, 0.10380602, 0)
 mesh = SubResource("CylinderMesh_olh5e")
+
+[node name="StirPoint" type="Marker3D" parent="." index="3" unique_id=2023312037]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.10669704, 0)
