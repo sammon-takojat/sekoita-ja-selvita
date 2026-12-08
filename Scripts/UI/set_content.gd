@@ -21,4 +21,4 @@ func _ready() -> void:
 ## Sets the content of the text field as content of the object in sight
 func set_liquid_content():
 	var content = textfield.get_text()
-	object_in_los.content = content
+	object_in_los.liquid_definition.display_name = content

@@ -1,7 +1,8 @@
 class_name LiquidContainer extends RigidBody3D
 
-@export var content : String
-@export var pH := 7.0
+@export var liquid_definition: LiquidDefinition
+
+var pH := 7.0
 
 @export var fill_amount_ml : float
 var net_h_moles: float
@@ -21,10 +22,12 @@ signal drop_object
 signal remove_beaker_from_stand
 
 func _ready():
+	pH = liquid_definition.pH
 	var fill_percent = fill_amount_ml / MAX_FILL_ML
 	self.mass = lerp(0.0, MAX_FILL_ML/1000.0, fill_percent) + EMPTY_MASS
 	var liquid := Liquid.new()
 	liquid.initialize(fill_amount_ml, pH, MAX_FILL_ML, mesh)
+	liquid.definition = liquid_definition
 	reagent = liquid
 
 func calculate_mass(amount_ml: float):

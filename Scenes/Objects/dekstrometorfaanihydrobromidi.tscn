@@ -104,6 +104,7 @@ molar_mass = 352.32
 density_g_per_ml = 1.2
 is_strong = false
 pka = 9.8
+type = 1
 mesh = NodePath("acidbottle/powder_mesh")
 
 [node name="acidbottle" type="Node3D" parent="." unique_id=1582821650]

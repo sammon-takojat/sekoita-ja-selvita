@@ -2,6 +2,8 @@
 class_name Reagents
 extends Resource
 
+var definition: ReagentDefinition
+
 var _mesh: MeshInstance3D
 var _shader_mat: ShaderMaterial
 
