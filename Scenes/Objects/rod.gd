@@ -27,7 +27,9 @@ func use(object_in_los: Node3D, _collision_point: Vector3) -> void:
 			collision_mask = 0
 			global_position = child.global_position
 			freeze = true
-			
+			await get_tree().create_timer(2.0).timeout
+			anim_player.stop()
+			anim_player.animation_finished.emit("stir")
 
 
 func _stop(anim_name: String) -> void:
