@@ -21,6 +21,8 @@ const object_rotation_damping = 100.0
 @onready var use_ui : Label = $"../CenterContainer/UseUi"
 @onready var content_ui : Label = $"../CenterContainer/ContentUi"
 @onready var fume_hood_labels : GridContainer = $"../FumeHoodLabels"
+@onready var ph_table: Control = $"../PHTable"
+
 
 var rotation_vector = Vector3() ## Rotation vector of the head
 var sens = 0.12 ## Sensitivity of mouse movement
@@ -128,10 +130,13 @@ func handle_ui():
 	pickup_ui.visible = false
 	fume_hood_labels.visible = false
 	content_ui.visible = false
+	ph_table.visible = false
 	if held_object != null:
 		if raycast.is_colliding():
 			use_ui.visible = true
 			reticle.visible = true
+			if raycast.get_collider().name == "pH-paper":
+				ph_table.visible = true
 	elif raycast.is_colliding():
 		reticle.visible = true
 		if raycast.get_collider().is_in_group("pickable"):
@@ -140,6 +145,8 @@ func handle_ui():
 				var content = raycast.get_collider().content
 				content_ui.set_text(content)
 				content_ui.visible = true
+		if raycast.get_collider().name == "pH-paper":
+			ph_table.visible = true
 		elif raycast.get_collider().name == "FumeHoodStatic":
 			fume_hood_labels.visible = true
 			if raycast.get_collider().get_parent().get_parent().opened == true:
@@ -171,7 +178,7 @@ func handle_inputs():
 	if Input.is_action_just_pressed("Reload"):
 		if held_object.has_method("reload"):
 			held_object.reload()
-	if Input.is_action_just_pressed("toggle_hand_group"):
+	if Input.is_action_just_pressed("toggle_hand_group"):	
 		if held_object.is_in_group("hand"):
 			held_object.remove_from_group("hand")
 		else:
