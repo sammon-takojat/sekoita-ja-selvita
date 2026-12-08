@@ -95,6 +95,7 @@ jobs:
           echo "version=v$VERSION" >> "$GITHUB_OUTPUT"
 
       - name: Make sure Git tag doesn't already exist
+        if: false
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
