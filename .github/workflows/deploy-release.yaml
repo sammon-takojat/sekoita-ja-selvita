@@ -121,9 +121,9 @@ jobs:
           context: WebDeploy
           push: true
           tags: |
-            ghcr.io/pharm-sim:release
-            ghcr.io/pharm-sim:${{ steps.version.outputs.version }}
-            ghcr.io/pharm-sim:sha-${{ github.sha }}
+            ghcr.io/sammon-takojat/pharm-sim:release
+            ghcr.io/sammon-takojat/pharm-sim:${{ steps.version.outputs.version }}
+            ghcr.io/sammon-takojat/pharm-sim:sha-${{ github.sha }}
 
       - name: Create Git tag
         env:

@@ -92,8 +92,8 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build and push Docker image
-        uses: docker/build-push-action@v4
+        uses: docker/build-push-action@v7
         with:
           context: WebDeploy
           push: true
-          tags: ghcr.io/pharm-sim:staging
+          tags: ghcr.io/sammon-takojat/pharm-sim:staging
