@@ -2,6 +2,7 @@ shader_type spatial;
 
 #include "res://Shaders/powder_grain.gdshaderinc"
 
+uniform bool has_powder = false;
 uniform vec2 radius;
 varying vec3 pos;
 
@@ -10,6 +11,10 @@ void vertex() {
 }
 
 void fragment() {
+	if (!has_powder) {
+		discard;
+	}
+	
 	vec2 centered_uv = UV * 2.0 - 1.0;
 	float d = length(centered_uv / radius);
 	float mask = 1.0 - step(1.0, d);
