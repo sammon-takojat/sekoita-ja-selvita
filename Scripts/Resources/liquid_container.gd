@@ -84,40 +84,42 @@ func use(object_in_los: Node3D, _collision_point: Vector3) -> void:
 		if parent_node == null:
 			return
 
-	if "beaker" in parent_node:
-		if not parent_node.beaker:
-			var base = parent_node.find_child("Base")
-			container.reparent(parent_node)
-			container.collision_mask = 0
-			container.global_position = base.get_hold_position()
-			container.global_rotation = Vector3(0, 0, 0)
-			container.freeze = true
+	if "Beaker" in container.name:
+		if "beaker" in parent_node:
+			if not parent_node.beaker:
+				var base = parent_node.find_child("Base")
+				container.reparent(parent_node)
+				container.collision_mask = 0
+				container.global_position = base.get_hold_position()
+				container.global_rotation = Vector3(0, 0, 0)
+				container.freeze = true
 
-			if parent_node.has_method("set_container"):
-				parent_node.set_container(container)
+				if parent_node.has_method("set_container"):
+					parent_node.set_container(container)
 
-			drop_object.emit()
-			return
+				drop_object.emit()
+				return
 
-		if parent_node.beaker != null and parent_node.funnel != null:
-			var allowed_amount = parent_node.beaker.add_liquid(reagent)
-			container.remove_liquid(allowed_amount)
-			return
+			if parent_node.beaker != null and parent_node.funnel != null:
+				var allowed_amount = parent_node.beaker.add_liquid(reagent)
+				container.remove_liquid(allowed_amount)
+				return
 
-	elif "bowl" in parent_node:
-		if not parent_node.bowl:
-			var base = parent_node.find_child("Base")
-			container.reparent(parent_node)
-			container.collision_mask = 0
-			container.global_position = base.get_hold_position()
-			container.global_rotation = Vector3(0, 0, 0)
-			container.freeze = true
+	elif "Bowl" in container.name:
+		if "bowl" in parent_node:
+			if not parent_node.bowl:
+				var base = parent_node.find_child("Base")
+				container.reparent(parent_node)
+				container.collision_mask = 0
+				container.global_position = base.get_hold_position()
+				container.global_rotation = Vector3(0, 0, 0)
+				container.freeze = true
 
-			if parent_node.has_method("set_bowl"):
-				parent_node.set_bowl(container)
+				if parent_node.has_method("set_bowl"):
+					parent_node.set_bowl(container)
 
-			drop_object.emit()
-			return
+				drop_object.emit()
+				return
 
 func reset():
 	remove_beaker_from_stand.emit(container)
