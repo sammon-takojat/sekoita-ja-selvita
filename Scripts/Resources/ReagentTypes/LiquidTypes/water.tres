@@ -4,5 +4,6 @@
 
 [resource]
 script = ExtResource("1_6lx01")
+type = 7
 display_name = "Vesi"
 metadata/_custom_type_script = "uid://3b1ta6f5xusr"

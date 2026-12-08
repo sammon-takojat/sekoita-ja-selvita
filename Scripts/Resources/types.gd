@@ -17,3 +17,10 @@ enum LiquidTypes {
 	SUGARSYRUP,
 	EMPTY
 }
+
+enum LiquidProductTypes {
+	UNKNOWN,
+	WATER,
+	SUGARWATER,
+	SUGARSYRUP
+}

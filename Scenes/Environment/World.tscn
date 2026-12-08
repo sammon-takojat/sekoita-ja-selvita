@@ -23,7 +23,6 @@
 [ext_resource type="PackedScene" uid="uid://dfogcwsryjmfq" path="res://Scenes/Environment/kylpyamme.tscn" id="18_0xdd7"]
 [ext_resource type="PackedScene" uid="uid://dtoem3sqn16jl" path="res://Scenes/Objects/Bowl.tscn" id="19_0xsra"]
 [ext_resource type="Resource" uid="uid://crtsovvv7owwp" path="res://Scripts/Resources/ReagentTypes/LiquidTypes/hcl.tres" id="19_8msvs"]
-[ext_resource type="Script" uid="uid://3b1ta6f5xusr" path="res://Scripts/Resources/liquid_definition.gd" id="20_8r8ws"]
 [ext_resource type="PackedScene" uid="uid://443duf8cic4a" path="res://Scenes/Objects/sugarcontainer.tscn" id="20_bxk4y"]
 [ext_resource type="Resource" uid="uid://bbmyry6vjl3kx" path="res://Scripts/Resources/ReagentTypes/PowderTypes/sugar.tres" id="25_fckmj"]
 
@@ -38,11 +37,6 @@ background_mode = 2
 sky = SubResource("Sky_0xsra")
 sky_rotation = Vector3(0, 0, -0.017453292)
 glow_enabled = true
-
-[sub_resource type="Resource" id="Resource_8r8ws"]
-script = ExtResource("20_8r8ws")
-type = 7
-metadata/_custom_type_script = "uid://3b1ta6f5xusr"
 
 [node name="World" type="Node3D" unique_id=1422076585]
 
@@ -121,7 +115,7 @@ liquid_definition = ExtResource("19_8msvs")
 
 [node name="Beaker5" parent="." unique_id=1471965788 groups=["hand"] instance=ExtResource("10_kn06e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5447345, 1.1880656, -4.303058)
-liquid_definition = SubResource("Resource_8r8ws")
+liquid_definition = ExtResource("5_tj8kd")
 fill_amount_ml = 0.0
 
 [node name="Funnel" parent="." unique_id=828524975 groups=["hand"] instance=ExtResource("12_bwjft")]

@@ -17,6 +17,8 @@ var reagent : Reagents
 @onready var world_scene = get_tree().root
 @onready var container = $"."
 
+var added = [ReagentDefinition]
+
 signal mass_changed
 signal drop_object
 signal remove_beaker_from_stand
@@ -54,6 +56,7 @@ func add_liquid(liquid: Liquid):
 	var accepted_ml: float = reagent.add_liquid(liquid)
 	calculate_mass(liquid._fill_amount_ml)
 	fill_amount_ml = reagent._fill_amount_ml
+	added.append(liquid.definition)
 	return accepted_ml
 
 func remove_liquid(amount_ml: float) -> Liquid:
@@ -71,6 +74,7 @@ func add_powder(incoming: Powder) -> float:
 	fill_amount_ml = liquid.get_fill_amount()
 	mass = EMPTY_MASS + (liquid.get_total_contents_mass_g() / 1000.0)
 	emit_signal("mass_changed")
+	added.append(incoming.definition)
 	return dissolved
 	
 func is_liquid() -> bool:
