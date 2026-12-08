@@ -13,7 +13,13 @@ var reagent : Reagents
 
 @export var mesh : MeshInstance3D
 
+@onready var world_scene = get_tree().root
+@onready var container = $"."
+
 signal mass_changed
+signal drop_object
+signal remove_beaker_from_stand
+signal remove_bowl_from_heater
 
 func _ready():
 	var fill_percent = fill_amount_ml / MAX_FILL_ML
@@ -21,7 +27,7 @@ func _ready():
 	var liquid := Liquid.new()
 	liquid.initialize(fill_amount_ml, pH, MAX_FILL_ML, mesh)
 	reagent = liquid
-	
+
 func calculate_mass(amount_ml: float):
 	fill_amount_ml = clamp(
 		fill_amount_ml + amount_ml,
@@ -36,21 +42,24 @@ func calculate_mass(amount_ml: float):
 		fill_percent
 	)
 	emit_signal("mass_changed")
-	
+
 func add_reagent(amount_ml: float, molarity: float, is_base: bool):
 	reagent.add_reagent(amount_ml, molarity, is_base)
 	
 	calculate_mass(amount_ml)
-
-func add_liquid(liquid: Liquid) -> float:
-	var add_ml = reagent.add_liquid(liquid)
-	if add_ml > 0.0:
-		calculate_mass(add_ml)
-	return add_ml
 	
+func add_liquid(liquid: Liquid):
+	var accepted_ml: float = reagent.add_liquid(liquid)
+	calculate_mass(liquid._fill_amount_ml)
+	fill_amount_ml = reagent._fill_amount_ml
+	return accepted_ml
+
 func remove_liquid(amount_ml: float) -> Liquid:
-	calculate_mass(-amount_ml)
-	return reagent.remove_liquid(amount_ml)
+	var removed: Liquid = reagent.remove_liquid(amount_ml)
+	if removed != null:
+		calculate_mass(-removed._fill_amount_ml)
+	fill_amount_ml = reagent._fill_amount_ml
+	return removed
 
 func add_powder(incoming: Powder) -> float:
 	var liquid := reagent as Liquid
@@ -64,3 +73,57 @@ func add_powder(incoming: Powder) -> float:
 	
 func is_liquid() -> bool:
 	return true
+
+func use(object_in_los: Node3D, _collision_point: Vector3) -> void:
+	if object_in_los == null:
+		return
+	var parent_node = object_in_los
+
+	while not parent_node.has_node("Base"):
+		parent_node = parent_node.get_parent()
+		if parent_node == null:
+			return
+
+	if "Beaker" in container.name:
+		if "beaker" in parent_node:
+			if not parent_node.beaker:
+				var base = parent_node.find_child("Base")
+				container.reparent(parent_node)
+				container.collision_mask = 0
+				container.global_position = base.get_hold_position()
+				container.global_rotation = Vector3(0, 0, 0)
+				container.freeze = true
+
+				if parent_node.has_method("set_container"):
+					parent_node.set_container(container)
+
+				drop_object.emit()
+				return
+
+			if parent_node.beaker != null and parent_node.funnel != null:
+				var allowed_amount = parent_node.beaker.add_liquid(reagent)
+				container.remove_liquid(allowed_amount)
+				return
+
+	elif "Bowl" in container.name:
+		if "bowl" in parent_node:
+			if not parent_node.bowl:
+				var base = parent_node.find_child("Base")
+				container.reparent(parent_node)
+				container.collision_mask = 0
+				container.global_position = base.get_hold_position()
+				container.global_rotation = Vector3(0, 0, 0)
+				container.freeze = true
+
+				if parent_node.has_method("set_bowl"):
+					parent_node.set_bowl(container)
+
+				drop_object.emit()
+				return
+
+func reset():
+	remove_beaker_from_stand.emit(container)
+	remove_bowl_from_heater.emit(container)
+	container.reparent(world_scene.get_child(0))
+	container.freeze = false
+	container.collision_mask = 1

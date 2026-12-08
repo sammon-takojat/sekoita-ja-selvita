@@ -3,6 +3,7 @@
 [ext_resource type="ArrayMesh" uid="uid://ca2qtmo1ss0as" path="res://Assets/Models/pasteur-pipette.glb" id="1_cvwdy"]
 [ext_resource type="Script" uid="uid://b6dub8xby0c5v" path="res://Scripts/Items/PasteurPipette/pasteur_pipette.gd" id="1_sak04"]
 [ext_resource type="Shader" uid="uid://c420kic421m2g" path="res://Shaders/liquid.gdshader" id="3_injpa"]
+[ext_resource type="Shader" uid="uid://d18p3yuimhn13" path="res://Scenes/Objects/pasteur-pipette_water.gdshader" id="4_siocs"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i2cf7"]
 transparency = 4
@@ -31,11 +32,24 @@ shader_parameter/BubbleStrength = 0.5
 shader_parameter/BubbleMask = 0.5
 shader_parameter/BubbleSpeed = Vector2(3, 3)
 
-[node name="Pasteur-pipette" type="RigidBody3D" unique_id=436470815 node_paths=PackedStringArray("mesh") groups=["hand", "pickable"]]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_i2cf7"]
+render_priority = 0
+shader = ExtResource("4_siocs")
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_wkjni"]
+material = SubResource("ShaderMaterial_i2cf7")
+top_radius = 0.006
+bottom_radius = 0.002
+height = 0.08
+radial_segments = 4
+rings = 2
+
+[node name="Pasteur-pipette" type="RigidBody3D" unique_id=436470815 node_paths=PackedStringArray("mesh", "particle") groups=["hand", "pickable"]]
 mass = 0.01
 continuous_cd = true
 script = ExtResource("1_sak04")
 mesh = NodePath("MeshInstance3D2")
+particle = NodePath("ExpelParticle")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=719203356]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
@@ -50,3 +64,15 @@ shape = SubResource("BoxShape3D_i2cf7")
 transform = Transform3D(1.95, 0, 0, 0, 1.95, 0, 0, 0, 1.95, 0, 0, 0)
 mesh = ExtResource("1_cvwdy")
 surface_material_override/0 = SubResource("ShaderMaterial_ij1eh")
+
+[node name="ExpelParticle" type="CPUParticles3D" parent="." unique_id=909759896]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.09633116, 0)
+emitting = false
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("CylinderMesh_wkjni")
+particle_flag_align_y = true
+direction = Vector3(0, -1, 0)
+spread = 60.0
+initial_velocity_min = 1.0
+initial_velocity_max = 2.0

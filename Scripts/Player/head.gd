@@ -21,12 +21,16 @@ const object_rotation_damping = 100.0
 @onready var use_ui : Label = $"../CenterContainer/UseUi"
 @onready var content_ui : Label = $"../CenterContainer/ContentUi"
 @onready var fume_hood_labels : GridContainer = $"../FumeHoodLabels"
+@onready var ph_table: Control = $"../PHTable"
+
 
 var rotation_vector = Vector3() ## Rotation vector of the head
 var sens = 0.12 ## Sensitivity of mouse movement
 
 func _ready():
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	rotation_vector.x = head.rotation_degrees.x
+	rotation_vector.y = player.rotation_degrees.y
 
 func _process(_delta):
 	head.rotation_degrees.x = rotation_vector.x
@@ -112,6 +116,9 @@ func handle_interactions(body):
 	if held_object and held_object.has_signal("drop_object"):
 		if not held_object.is_connected("drop_object", _on_drop_object):
 			held_object.drop_object.connect(_on_drop_object, CONNECT_ONE_SHOT)
+	if held_object and held_object.has_signal("pick_up_object"):
+		if not held_object.is_connected("pick_up_object", _on_pick_up_object):
+			held_object.pick_up_object.connect(_on_pick_up_object)
 
 ## Function shows prompts and instructions for player.
 ##
@@ -123,10 +130,13 @@ func handle_ui():
 	pickup_ui.visible = false
 	fume_hood_labels.visible = false
 	content_ui.visible = false
+	ph_table.visible = false
 	if held_object != null:
 		if raycast.is_colliding():
 			use_ui.visible = true
 			reticle.visible = true
+			if raycast.get_collider().name == "pH-paper":
+				ph_table.visible = true
 	elif raycast.is_colliding():
 		reticle.visible = true
 		if raycast.get_collider().is_in_group("pickable"):
@@ -135,6 +145,8 @@ func handle_ui():
 				var content = raycast.get_collider().content
 				content_ui.set_text(content)
 				content_ui.visible = true
+		if raycast.get_collider().name == "pH-paper":
+			ph_table.visible = true
 		elif raycast.get_collider().name == "FumeHoodStatic":
 			fume_hood_labels.visible = true
 			if raycast.get_collider().get_parent().get_parent().opened == true:
@@ -159,7 +171,18 @@ func handle_inputs():
 	if Input.is_action_just_pressed("Use"):
 		if raycast.is_colliding():
 			handle_use(raycast.get_collider())
-
+	if !held_object:
+		return
+		
+		
+	if Input.is_action_just_pressed("Reload"):
+		if held_object.has_method("reload"):
+			held_object.reload()
+	if Input.is_action_just_pressed("toggle_hand_group"):	
+		if held_object.is_in_group("hand"):
+			held_object.remove_from_group("hand")
+		else:
+			held_object.add_to_group("hand")
 ## Handler for environment interactions.
 ## If player interacts with fume hood the function calls the appropriate
 ## function in fume hoods script. Handles also assigning content for liquid container.
@@ -176,3 +199,8 @@ func handle_use(body):
 ## A helper function that removes the held object from the hand.
 func _on_drop_object():
 	held_object = null
+
+func _on_pick_up_object(object: Node3D):
+
+	handle_interactions(object)
+	object.global_position = hand.global_position

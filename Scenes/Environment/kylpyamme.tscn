@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://dfogcwsryjmfq"]
+
+[ext_resource type="Script" uid="uid://d3ofj2nlpwca6" path="res://Scripts/Items/Heater/heater.gd" id="1_oqk6f"]
+[ext_resource type="PackedScene" uid="uid://b5xr7ekip4aag" path="res://Assets/Models/lämmitysjutska.glb" id="1_rwcgf"]
+[ext_resource type="Texture2D" uid="uid://b2pbr3bky74b3" path="res://Assets/Models/lämmitysjutska_lämmitysjustskalabel_albedo.png" id="2_ofdyu"]
+[ext_resource type="Script" uid="uid://3oud3vymvkpq" path="res://Scripts/Resources/holder.gd" id="3_mnh6b"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mnh6b"]
+resource_name = "lämmitysjustskalabel_albedo"
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("2_ofdyu")
+roughness = 0.5
+texture_repeat = false
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_ejos3"]
+_surfaces = [{
+"aabb": AABB(-0.44273362, 0, -0.20243078, 0.88546723, 1e-05, 0.40486157),
+"format": 34896613377,
+"index_count": 6,
+"index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 0, 0, 3, 0, 1, 0),
+"name": "lämmitysjustskalabel_albedo",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray(0, 0, 0, 0, 255, 255, 0, 0, 255, 255, 0, 0, 0, 0, 0, 0, 255, 255, 0, 0, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_oqk6f"]
+resource_name = "lämmitysjutska_lämmitysjustskalabel_albedo"
+_surfaces = [{
+"aabb": AABB(-0.44273362, 0, -0.20243078, 0.88546723, 1e-05, 0.40486157),
+"attribute_data": PackedByteArray(0, 0, 255, 255, 255, 255, 0, 0, 255, 255, 255, 255, 0, 0, 0, 0),
+"format": 34896613399,
+"index_count": 6,
+"index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 0, 0, 3, 0, 1, 0),
+"material": SubResource("StandardMaterial3D_mnh6b"),
+"name": "lämmitysjustskalabel_albedo",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray(0, 0, 0, 0, 255, 255, 255, 191, 255, 255, 0, 0, 0, 0, 255, 191, 255, 255, 0, 0, 255, 255, 255, 191, 0, 0, 0, 0, 0, 0, 255, 191, 255, 255, 255, 127, 255, 255, 255, 127, 255, 255, 255, 127, 255, 255, 255, 127)
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_ejos3")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rwcgf"]
+size = Vector3(2, 1.1755995, 3.4805574)
+
+[node name="Kylpyamme" type="StaticBody3D" unique_id=2020876941]
+script = ExtResource("1_oqk6f")
+
+[node name="lämmitysjutska" parent="." unique_id=932792396 instance=ExtResource("1_rwcgf")]
+transform = Transform3D(0.34, 0, 0, 0, 0.34, 0, 0, 0, 0.34, 0, 0, 0)
+
+[node name="lämmitysjustskalabel_albedo" parent="lämmitysjutska" index="7" unique_id=467348504]
+mesh = SubResource("ArrayMesh_oqk6f")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=587919423]
+transform = Transform3D(0.34, 0, 0, 0, -0.34, -2.9723743e-08, 0, 2.9723743e-08, -0.34, -1.3457611e-08, 0.15303695, 0.017950501)
+shape = SubResource("BoxShape3D_rwcgf")
+
+[node name="Base" type="Marker3D" parent="." unique_id=94997936]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14763221, 0.2544694, 0.017565131)
+script = ExtResource("3_mnh6b")
+
+[editable path="lämmitysjutska"]

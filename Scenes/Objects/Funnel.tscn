@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://cmi3mgufo3psc"]
 
 [ext_resource type="Script" uid="uid://cegtdhc4o2qdb" path="res://Scripts/Items/Funnel/funnel.gd" id="1_5g3su"]
+[ext_resource type="Script" uid="uid://3oud3vymvkpq" path="res://Scripts/Resources/holder.gd" id="2_hgr3y"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vuu4m"]
 resource_name = "Material.001"
@@ -44,9 +45,8 @@ shadow_mesh = SubResource("ArrayMesh_ksf1y")
 [sub_resource type="BoxShape3D" id="BoxShape3D_k2oyj"]
 size = Vector3(0.05, 0.1, 0.05)
 
-[node name="Funnel" type="RigidBody3D" unique_id=828524975 node_paths=PackedStringArray("hold_point") groups=["pickable"]]
+[node name="Funnel" type="RigidBody3D" unique_id=828524975 groups=["pickable"]]
 script = ExtResource("1_5g3su")
-hold_point = NodePath("Marker3D")
 
 [node name="funnel" type="Node3D" parent="." unique_id=533437447]
 
@@ -58,5 +58,7 @@ mesh = SubResource("ArrayMesh_hlc6e")
 transform = Transform3D(1.8, 0, 0, 0, 0.8, 0, 0, 0, 1.8, 0, 0.04309535, 0)
 shape = SubResource("BoxShape3D_k2oyj")
 
-[node name="Marker3D" type="Marker3D" parent="." unique_id=10688506]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.057294995, 0)
+[node name="Holder" type="Marker3D" parent="." unique_id=448458227]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.056163006, 0)
+script = ExtResource("2_hgr3y")
+metadata/_custom_type_script = "uid://3oud3vymvkpq"
