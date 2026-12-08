@@ -1,7 +1,7 @@
 name: Deploy Release
 
 on:
-  release:
+  push:
     branches:
       - main
 
