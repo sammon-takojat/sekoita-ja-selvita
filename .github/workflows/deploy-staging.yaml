@@ -71,6 +71,8 @@ jobs:
     name: Build and Push Docker Image
     runs-on: ubuntu-24.04
     needs: export-web
+    permissions:
+      packages: write
 
     steps:
       - name: Checkout
