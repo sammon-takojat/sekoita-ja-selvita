@@ -134,6 +134,3 @@ is_strong = false
 powder_color = Color(1, 1, 1, 1)
 MAX_FILL_ML = 1000.0
 EMPTY_MASS = 0.2
-
-[node name="Kylpyamme2" parent="." unique_id=2020876941 instance=ExtResource("18_0xdd7")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.1588693, 1.1376815, -9.539064)

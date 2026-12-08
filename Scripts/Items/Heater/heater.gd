@@ -9,7 +9,7 @@ func set_bowl(bowl):
 	if !bowl.remove_bowl_from_heater.is_connected(remove_bowl):
 		bowl.remove_bowl_from_heater.connect(remove_bowl)
 	self.bowl = bowl
-	lid = self.find_child("heater_spot_3")
+	lid = self.find_child("heater_spot_4")
 	lid.visible = false
 
 func remove_bowl(bowl):
