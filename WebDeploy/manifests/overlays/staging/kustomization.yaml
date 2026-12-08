@@ -10,7 +10,7 @@ commonLabels:
   environment: staging
 
 images:
-  - name: sammontakojat/pharm-sim
+  - name: ghcr.io/sammon-takojat/pharm-sim
     newTag: staging
 
 patches:

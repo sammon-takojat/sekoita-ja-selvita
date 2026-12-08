@@ -10,7 +10,7 @@ metadata:
         {
           "from": {
             "kind": "ImageStreamTag",
-            "name": "pharm-sim:staging",
+            "name": "ghcr.io/sammon-takojat/pharm-sim:staging",
             "namespace": "excaperoom-ohtu-s2026"
           },
           "fieldPath": "spec.template.spec.containers[?(@.name==\"pharm-sim\")].image",

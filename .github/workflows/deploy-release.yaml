@@ -74,6 +74,8 @@ jobs:
     name: Build and Push Release
     needs: export-web
     runs-on: ubuntu-24.04
+    permissions:
+      packages: write
 
     steps:
       - name: Checkout

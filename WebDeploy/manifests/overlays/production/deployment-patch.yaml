@@ -10,8 +10,8 @@ metadata:
         {
           "from": {
             "kind": "ImageStreamTag",
-            "name": "pharm-sim:release",
-            "namespace": "excaperoom-ohtu-s2026"
+            "name": "ghcr.io/sammon-takojat/pharm-sim:release",
+            "namespace": "bsl-game"
           },
           "fieldPath": "spec.template.spec.containers[?(@.name==\"pharm-sim\")].image",
           "pause": false
