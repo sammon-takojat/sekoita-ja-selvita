@@ -17,7 +17,7 @@ var reagent : Reagents
 @onready var world_scene = get_tree().root
 @onready var container = $"."
 
-var added = [ReagentDefinition]
+var added: Array[ReagentDefinition] = []
 
 signal mass_changed
 signal drop_object
@@ -28,9 +28,13 @@ func _ready():
 	var fill_percent = fill_amount_ml / MAX_FILL_ML
 	self.mass = lerp(0.0, MAX_FILL_ML/1000.0, fill_percent) + EMPTY_MASS
 	var liquid := Liquid.new()
-	liquid.initialize(fill_amount_ml, pH, MAX_FILL_ML, mesh)
-	liquid.definition = liquid_definition
+	liquid.initialize(fill_amount_ml, liquid_definition, MAX_FILL_ML, mesh)
 	reagent = liquid
+
+func _process(delta: float) -> void:
+	var liquid := reagent as Liquid
+	if liquid != null:
+		liquid.tick(delta)
 
 func calculate_mass(amount_ml: float):
 	fill_amount_ml = clamp(
@@ -49,7 +53,7 @@ func calculate_mass(amount_ml: float):
 
 func add_reagent(amount_ml: float, molarity: float, is_base: bool):
 	reagent.add_reagent(amount_ml, molarity, is_base)
-	
+
 	calculate_mass(amount_ml)
 	
 func add_liquid(liquid: Liquid):

@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="LiquidProductDefinition" format=3 uid="uid://830snvs4l1y4"]
+
+[ext_resource type="Script" uid="uid://cqfvl2o7wvajs" path="res://Scripts/Resources/liquid_product_definition.gd" id="1_2jhk1"]
+[ext_resource type="Script" uid="uid://dbwb7uwi7nufo" path="res://Scripts/Resources/liquid_transition.gd" id="2_iilmr"]
+[ext_resource type="Script" uid="uid://d3v6xcof63ek0" path="res://Scripts/Resources/conditions/transition_condition.gd" id="3_orjau"]
+[ext_resource type="Script" uid="uid://cbn8583ka3woi" path="res://Scripts/Resources/conditions/quantity_condition.gd" id="4_7kwvw"]
+[ext_resource type="Resource" uid="uid://ee6mlo5jkna6" path="res://Scripts/Resources/ProductDefinitions/state_sugar_water.tres" id="5_js83b"]
+
+[sub_resource type="Resource" id="Resource_orjau"]
+script = ExtResource("4_7kwvw")
+quantity_key = &"liquid:WATER"
+target_amount = 110.0
+metadata/_custom_type_script = "uid://cbn8583ka3woi"
+
+[sub_resource type="Resource" id="Resource_7kwvw"]
+script = ExtResource("4_7kwvw")
+quantity_key = &"powder:SUGAR"
+target_amount = 20.0
+metadata/_custom_type_script = "uid://cbn8583ka3woi"
+
+[sub_resource type="Resource" id="Resource_js83b"]
+script = ExtResource("2_iilmr")
+next_state = ExtResource("5_js83b")
+conditions = Array[ExtResource("3_orjau")]([SubResource("Resource_orjau"), SubResource("Resource_7kwvw")])
+required_duration_s = 2.0
+metadata/_custom_type_script = "uid://dbwb7uwi7nufo"
+
+[resource]
+script = ExtResource("1_2jhk1")
+type = 1
+transitions = Array[ExtResource("2_iilmr")]([SubResource("Resource_js83b")])
+metadata/_custom_type_script = "uid://cqfvl2o7wvajs"

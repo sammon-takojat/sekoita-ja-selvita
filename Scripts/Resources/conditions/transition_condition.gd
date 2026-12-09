@@ -1,6 +1,6 @@
 @abstract
 class_name TransitionCondition
-extends ResourceTypes
+extends Resource
 
 @abstract
 func is_satisfied(context: ProcessContext) -> bool

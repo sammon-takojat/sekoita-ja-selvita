@@ -48,6 +48,7 @@ shadow_enabled = true
 environment = SubResource("Environment_5nsto")
 
 [node name="Room" parent="." unique_id=166548899 instance=ExtResource("12_3c8se")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0018377304, 0.01047039, 0.006450653)
 
 [node name="Player" parent="." unique_id=230790486 instance=ExtResource("1_5cjrv")]
 transform = Transform3D(-9.934766e-08, 0, 1, 0, 1, 0, -1, 0, -9.934766e-08, 3.287603, 0.90788496, -6.757708)
