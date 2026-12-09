@@ -2,6 +2,7 @@ class_name UIControl extends Control
 ## A script for controlling ui elements
 
 @onready var instructions = $Instructions
+@onready var sugarsyrup = $Sugarsyrup
 @onready var set_content = $SetContent
 
 ## Sets the script to run even when the tree is paused
@@ -12,6 +13,8 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("Show_instructions"):
 		toggle_instructions()
+	if Input.is_action_just_pressed("show_sugarsyrup"):
+		toggle_sugarsyrup()
 
 ## Handles showing and hiding instructions
 func toggle_instructions() -> void:
@@ -31,6 +34,7 @@ func show_instructions() -> void:
 func hide_instructions() -> void:
 	instructions.visible = false
 	instructions.reset_view()
+	sugarsyrup.reset_view()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	get_tree().paused = false
 
@@ -46,5 +50,27 @@ func show_set_content(object_in_los) -> void:
 ## Hides set content and unpauses the scene
 func hide_set_content() -> void:
 	set_content.visible = false
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	get_tree().paused = false
+	
+## Handles showing and hiding sugar syrup instructions
+func toggle_sugarsyrup() -> void:
+	if sugarsyrup.visible:
+		hide_sugarsyrup()
+	else:
+		if not get_tree().paused:
+			show_sugarsyrup()
+			
+## Pauses the scene and displays the sugar syrup instructions
+func show_sugarsyrup() -> void:
+	get_tree().paused = true
+	sugarsyrup.visible = true
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+## Hides the sugar syrup instructions, calls the reset function and unpauses the scene
+func hide_sugarsyrup() -> void:
+	sugarsyrup.visible = false
+	sugarsyrup.reset_view()
+	instructions.reset_view()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	get_tree().paused = false
