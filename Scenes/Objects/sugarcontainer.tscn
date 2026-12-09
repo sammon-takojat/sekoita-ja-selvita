@@ -92,21 +92,20 @@ height = 0.22018433
 
 [node name="Sugarcontainer" unique_id=1324087991 node_paths=PackedStringArray("mesh") groups=["pickable"] instance=ExtResource("1_xhgv2")]
 script = ExtResource("2_am8qo")
-content = "Sokeri"
 mesh = NodePath("powder_mesh")
 
-[node name="Cylinder" parent="." index="0" unique_id=1451641050]
-transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0.10575098, 0)
+[node name="Cylinder" parent="." index="0" unique_id=1094460303]
+transform = Transform3D(0.65, 0, 0, 0, 0.65, 0, 0, 0, 0.65, 0, 0.10575098, 0)
 mesh = SubResource("ArrayMesh_am8qo")
 
-[node name="Cylinder_001" parent="." index="1" unique_id=1635713859]
-transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0.10449803, 0)
+[node name="Cylinder_001" parent="." index="1" unique_id=556526869]
+transform = Transform3D(0.65, 0, 0, 0, 0.65, 0, 0, 0, 0.65, 0, 0.10449803, 0)
 mesh = SubResource("ArrayMesh_qlhwc")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." index="2" unique_id=1786051613]
-transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0.12765351, 0)
+transform = Transform3D(0.65, 0, 0, 0, 0.65, 0, 0, 0, 0.65, 0, 0.12765351, 0)
 shape = SubResource("CylinderShape3D_fg0ni")
 
 [node name="powder_mesh" type="MeshInstance3D" parent="." index="3" unique_id=753862998]
-transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0.10198547, 0)
+transform = Transform3D(0.65, 0, 0, 0, 0.65, 0, 0, 0, 0.65, 0, 0.10198547, 0)
 mesh = SubResource("CylinderMesh_olh5e")
