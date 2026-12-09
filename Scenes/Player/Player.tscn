@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d0d3fb1qnc1wp" path="res://Scripts/Player/player.gd" id="1_ft8w5"]
 [ext_resource type="Script" uid="uid://ddj5qriqvj54" path="res://Scripts/Player/head.gd" id="2_h54ih"]
+[ext_resource type="PackedScene" uid="uid://b08i85kx4fe2i" path="res://Scenes/Environment/PHTable.tscn" id="3_h54ih"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_wkjni"]
 
@@ -120,3 +121,6 @@ layout_mode = 2
 text = "Paina F laskeaksesi / nostaaksesi vetokaapin lasin käyttötilaan"
 label_settings = SubResource("LabelSettings_d0i6x")
 horizontal_alignment = 1
+
+[node name="PHTable" parent="." unique_id=1649775954 instance=ExtResource("3_h54ih")]
+visible = false

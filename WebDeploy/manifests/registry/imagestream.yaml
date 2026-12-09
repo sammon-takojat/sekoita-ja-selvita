@@ -12,7 +12,7 @@ spec:
     - name: staging
       from:
         kind: DockerImage
-        name: sammontakojat/pharm-sim:staging
+        name: ghcr.io/sammon-takojat/pharm-sim:staging
       importPolicy:
         scheduled: true
       referencePolicy:
@@ -21,7 +21,7 @@ spec:
     - name: release
       from:
         kind: DockerImage
-        name: sammontakojat/pharm-sim:release
+        name: ghcr.io/sammon-takojat/pharm-sim:release
 
       importPolicy:
         scheduled: true

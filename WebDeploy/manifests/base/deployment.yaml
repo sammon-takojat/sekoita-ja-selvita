@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: pharm-sim
-          image: sammontakojat/pharm-sim:staging
+          image: ghcr.io/sammon-takojat/pharm-sim:staging
           imagePullPolicy: Always
           ports:
             - containerPort: 8080
