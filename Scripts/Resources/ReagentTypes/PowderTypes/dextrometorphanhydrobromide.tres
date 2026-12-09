@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="PowderDefinition" format=3 uid="uid://bsatf30awrqbo"]
+
+[ext_resource type="Script" uid="uid://chfangsejoxqc" path="res://Scripts/Resources/powder_definition.gd" id="1_gqmq1"]
+
+[resource]
+script = ExtResource("1_gqmq1")
+type = 1
+molar_mass = 352.32
+density_g_per_ml = 1.11
+is_strong = false
+pka = 9.85
+powder_color = Color(1, 1, 1, 1)
+display_name = "Dekstrometorfaani hydrobromidi"
+metadata/_custom_type_script = "uid://chfangsejoxqc"

@@ -11,27 +11,68 @@ var _undissolved_powder: Powder = null
 
 var _weak_species: Array[Dictionary] = []
 
-func initialize(initial_ml: float, initial_ph: float, max_fill_ml: float, mesh: MeshInstance3D) -> void:
-	_pH = initial_ph
+var process_context := ProcessContext.new()
+var state_machine: ProductStateMachine
+
+var current_product_state: LiquidProductDefinition:
+	get:
+		if state_machine == null:
+			return null
+
+		return state_machine.current_state
+
+signal product_state_changed(new_state: LiquidProductDefinition)
+
+func initialize(initial_ml: float, liquid_definition: LiquidDefinition, max_fill_ml: float, mesh: MeshInstance3D) -> void:
+	definition = liquid_definition
+
+	_pH = liquid_definition.pH
 	_max_fill_ml = max_fill_ml
 	_mesh = mesh
-
-	var source_mat = _mesh.get_active_material(0)
-	if not source_mat is ShaderMaterial:
-		push_error("Mesh surface 0 does not use a ShaderMaterial!")
-		return
-		
 	_fill_amount_ml = clampf(initial_ml, 0.0, _max_fill_ml)
-
-	if not setup_visual(mesh):
-		return
 	
+	if liquid_definition != null and liquid_definition.initial_product_state != null:
+		state_machine = ProductStateMachine.new(liquid_definition.initial_product_state)
+		state_machine.state_changed.connect(_on_product_state_changed)
+
 	var h_concentration = pow(10.0, -_pH)
 	var oh_concentration = pow(10.0, _pH - 14.0)
 	
 	var net_concentration = h_concentration - oh_concentration
 	_net_h_moles = net_concentration * (_fill_amount_ml / 1000.0)
 	
+	if _fill_amount_ml > 0.0 and definition != null and definition.type != ResourceTypes.LiquidTypes.EMPTY and liquid_definition.initial_product_state != null:
+		var key := StringName("liquid:" + str(ResourceTypes.LiquidTypes.keys()[definition.type]))
+		print(key)
+		process_context.set_quantity(key, _fill_amount_ml)
+	
+	_sync_context_measurements()
+	
+	var source_mat = _mesh.get_active_material(0)
+	if not source_mat is ShaderMaterial:
+		push_error("Mesh surface 0 does not use a ShaderMaterial!")
+		return
+
+	if not setup_visual(mesh):
+		return
+	
+	update_visual()
+	
+	var state_name = ResourceTypes.LiquidProductTypes.keys()[current_product_state.type] if current_product_state != null else "NULL"
+
+func tick(delta: float) -> void:
+	if state_machine == null or _fill_amount_ml <= 0.0:
+		return
+
+	_sync_context_measurements()
+	state_machine.update(process_context, delta)
+
+func _sync_context_measurements() -> void:
+	process_context.set_measurement(&"ph", _pH)
+	process_context.set_measurement(&"volume_ml", _fill_amount_ml)
+
+func _on_product_state_changed(new_state: LiquidProductDefinition) -> void:
+	product_state_changed.emit(new_state)
 	update_visual()
 	
 
@@ -81,9 +122,7 @@ func add_reagent(amount_ml: float, molarity: float, is_base: bool):
 
 func remove_liquid(amount_ml: float) -> Liquid:
 	var removed_amount = min(amount_ml, _fill_amount_ml)
-	
 	var removed_moles := 0.0
-	
 	var fraction = removed_amount / _fill_amount_ml
 	
 	if _fill_amount_ml > 0.0:
@@ -96,7 +135,21 @@ func remove_liquid(amount_ml: float) -> Liquid:
 	update_visual()
 	
 	var sample := Liquid.new()
+	sample.definition = definition
 	sample.initialize_from_contents(removed_amount, removed_moles, amount_ml)
+	
+	var active_state := current_product_state
+	if active_state == null and definition != null:
+		active_state = definition.initial_product_state
+	if active_state != null:
+		sample.state_machine = ProductStateMachine.new(active_state)
+		
+	for key in process_context.quantities.keys():
+		var total_qty: float = process_context.get_quantity(key)
+		var moved_qty: float = total_qty * fraction
+		process_context.set_quantity(key, total_qty - moved_qty)
+		if moved_qty > 0.0:
+			sample.process_context.set_quantity(key, moved_qty)
 	
 	for i in range(_weak_species.size() - 1, -1, -1):
 			var sp := _weak_species[i]
@@ -119,7 +172,8 @@ func add_liquid(other: Liquid) -> float:
 	
 	if accepted_amount <= 0.0:
 		return 0.0
-		
+	
+	var was_empty := _fill_amount_ml <= 0.0
 	var fraction = accepted_amount / other._fill_amount_ml
 	var transferred_moles = other._net_h_moles * fraction
 	
@@ -132,6 +186,19 @@ func add_liquid(other: Liquid) -> float:
 		sp.moles -= moved
 		if moved > 0.0:
 			_merge_weak_species(moved, sp.pka, sp.is_base)
+	
+	if not other.process_context.quantities.is_empty():
+		for key in other.process_context.quantities.keys():
+			var moved_qty: float = other.process_context.get_quantity(key) * fraction
+			if moved_qty > 0.0:
+				process_context.set_quantity(key, process_context.get_quantity(key) + moved_qty)
+	elif other.definition != null:
+		var liq_key := StringName("liquid:" + str(ResourceTypes.LiquidTypes.keys()[other.definition.type]))
+		process_context.set_quantity(liq_key, process_context.get_quantity(liq_key) + accepted_amount)
+
+	if was_empty and other.current_product_state != null and state_machine != null:
+		state_machine.current_state = other.current_product_state
+		_on_product_state_changed(other.current_product_state)
 
 	update_pH()
 	update_visual()
@@ -200,6 +267,11 @@ func dissolve_powder(incoming: Powder) -> float:
 			_merge_weak_species(sp.moles, sp.pka, sp.is_base)
 
 		update_pH()
+	
+	if incoming.definition != null:
+		var pow_key := StringName("powder:" + str(ResourceTypes.PowderTypes.keys()[incoming.definition.type]))
+		process_context.set_quantity(pow_key, process_context.get_quantity(pow_key) + mass_to_dissolve)
+		
 
 	# Store any oversaturated remainder as precipitate
 	if incoming.get_mass_g() > 0.0:

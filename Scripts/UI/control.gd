@@ -37,7 +37,7 @@ func hide_instructions() -> void:
 ## Shows the set content window, pauses the scene and assigns object in
 ## raycast to the variable in set_contents script
 func show_set_content(object_in_los) -> void:
-	set_content.textfield.set_text(object_in_los.content)
+	set_content.textfield.set_text(object_in_los.liquid_definition.display_name if object_in_los.is_liquid() else object_in_los.powder_definition.display_name)
 	set_content.visible = true
 	get_tree().paused = true
 	set_content.object_in_los = object_in_los

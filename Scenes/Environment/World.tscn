@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://y5m6i88xx7s4" path="res://Scenes/Objects/pH-paper.tscn" id="2_j0p05"]
 [ext_resource type="PackedScene" uid="uid://bns0g1yp8sxjy" path="res://Scenes/Objects/pasteur-pipette.tscn" id="3_5nsto"]
 [ext_resource type="PackedScene" uid="uid://c1kmairclhic0" path="res://Scenes/Objects/Spoon.tscn" id="5_p70al"]
+[ext_resource type="Resource" uid="uid://dxn10vpvsda5s" path="res://Scripts/Resources/ReagentTypes/LiquidTypes/water.tres" id="5_tj8kd"]
 [ext_resource type="PackedScene" uid="uid://c2becs3fsshs5" path="res://Scenes/Objects/Microspoon.tscn" id="6_p70al"]
 [ext_resource type="PackedScene" uid="uid://bjv605u7u5288" path="res://Scenes/Objects/Spatula.tscn" id="7_y7y61"]
 [ext_resource type="PackedScene" uid="uid://c2ypk0urkfe5w" path="res://Scenes/Objects/Rod.tscn" id="9_7yo87"]
@@ -15,12 +16,15 @@
 [ext_resource type="PackedScene" uid="uid://cmi3mgufo3psc" path="res://Scenes/Objects/Funnel.tscn" id="12_bwjft"]
 [ext_resource type="PackedScene" uid="uid://dqjebp0rip0hc" path="res://Scenes/Objects/dekstrometorfaanihydrobromidi.tscn" id="12_bwjxt"]
 [ext_resource type="PackedScene" uid="uid://cdirtdw8j4ap7" path="res://Scenes/Objects/MeasuringCylinder.scn" id="13_bwjtt"]
+[ext_resource type="Resource" uid="uid://bsatf30awrqbo" path="res://Scripts/Resources/ReagentTypes/PowderTypes/dextrometorphanhydrobromide.tres" id="14_8r8ws"]
 [ext_resource type="PackedScene" uid="uid://d0hx8maqo7hrt" path="res://Scenes/Objects/Stand.tscn" id="14_jy0m3"]
 [ext_resource type="PackedScene" uid="uid://be0ei6y8u2xrn" path="res://Scenes/Objects/FilterPaper.tscn" id="15_obwj0"]
 [ext_resource type="PackedScene" uid="uid://d7elm226jgeh" path="res://Scenes/UI/UI.tscn" id="17_hgi6u"]
 [ext_resource type="PackedScene" uid="uid://dfogcwsryjmfq" path="res://Scenes/Environment/kylpyamme.tscn" id="18_0xdd7"]
 [ext_resource type="PackedScene" uid="uid://dtoem3sqn16jl" path="res://Scenes/Objects/Bowl.tscn" id="19_0xsra"]
+[ext_resource type="Resource" uid="uid://crtsovvv7owwp" path="res://Scripts/Resources/ReagentTypes/LiquidTypes/hcl.tres" id="19_8msvs"]
 [ext_resource type="PackedScene" uid="uid://443duf8cic4a" path="res://Scenes/Objects/sugarcontainer.tscn" id="20_bxk4y"]
+[ext_resource type="Resource" uid="uid://bbmyry6vjl3kx" path="res://Scripts/Resources/ReagentTypes/PowderTypes/sugar.tres" id="25_fckmj"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_bxk4y"]
 panorama = ExtResource("1_0xdd7")
@@ -44,13 +48,14 @@ shadow_enabled = true
 environment = SubResource("Environment_5nsto")
 
 [node name="Room" parent="." unique_id=166548899 instance=ExtResource("12_3c8se")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0018377304, 0.01047039, 0.006450653)
 
 [node name="Player" parent="." unique_id=230790486 instance=ExtResource("1_5cjrv")]
 transform = Transform3D(-9.934766e-08, 0, 1, 0, 1, 0, -1, 0, -9.934766e-08, 3.287603, 0.90788496, -6.757708)
 
 [node name="Beaker" parent="." unique_id=76055100 groups=["hand"] instance=ExtResource("10_kn06e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.201499, 1.194086, -4.018691)
-pH = 1.0
+liquid_definition = ExtResource("5_tj8kd")
 fill_amount_ml = 200.0
 
 [node name="Microspoon" parent="." unique_id=371284041 instance=ExtResource("6_p70al")]
@@ -61,8 +66,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.2
 
 [node name="Beaker2" parent="." unique_id=1685037594 groups=["hand"] instance=ExtResource("10_kn06e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3807697, 1.1864612, -3.9367328)
-content = "suolahappo"
-pH = 11.0
+liquid_definition = ExtResource("5_tj8kd")
 fill_amount_ml = 200.0
 
 [node name="Pasteur-pipette" parent="." unique_id=436470815 instance=ExtResource("3_5nsto")]
@@ -85,14 +89,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.58779764, 1.0967108, -3.97
 
 [node name="Beaker3" parent="." unique_id=1311886783 groups=["hand"] instance=ExtResource("10_kn06e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9588037, 1.1948626, -4.2324805)
+liquid_definition = ExtResource("5_tj8kd")
 fill_amount_ml = 100.0
 
 [node name="PowderBottle" parent="." unique_id=455590915 groups=["pickable"] instance=ExtResource("12_bwjxt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.352067, 1.1266787, -4.2318625)
 mass = 0.025
+powder_definition = ExtResource("14_8r8ws")
 
 [node name="MeasuringCylinder" parent="." unique_id=1479036736 instance=ExtResource("13_bwjtt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.650722, 1.1267945, -4.0603285)
+liquid_definition = ExtResource("5_tj8kd")
 fill_amount_ml = 500.0
 
 [node name="Stand" parent="." unique_id=2068621740 instance=ExtResource("14_jy0m3")]
@@ -105,13 +112,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.504376, 1.1139591, -4.0506
 
 [node name="Beaker4" parent="." unique_id=1108983618 groups=["hand"] instance=ExtResource("10_kn06e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6469603, 1.1898141, -4.303058)
-content = "Vesi"
-pH = 7.0
+liquid_definition = ExtResource("19_8msvs")
 
 [node name="Beaker5" parent="." unique_id=1471965788 groups=["hand"] instance=ExtResource("10_kn06e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5447345, 1.1880656, -4.303058)
-content = "Sokerivesi"
-pH = 7.0
+liquid_definition = ExtResource("5_tj8kd")
+fill_amount_ml = 0.0
 
 [node name="Funnel" parent="." unique_id=828524975 groups=["hand"] instance=ExtResource("12_bwjft")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5759413, 1.0964637, -4.089229)
@@ -123,14 +129,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8720913, 1.0472938, -4.244
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.1013064, 1.1724781, -9.431599)
 
 [node name="Bowl" parent="." unique_id=1064812808 instance=ExtResource("19_0xsra")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18897843, 1.0599873, -4.2269278)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18897843, 1.0911282, -3.9175692)
+liquid_definition = ExtResource("5_tj8kd")
 fill_amount_ml = 200.0
 
 [node name="Sugarcontainer" parent="." unique_id=1324087991 instance=ExtResource("20_bxk4y")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1966398, 1.0908664, -3.9274442)
+powder_definition = ExtResource("25_fckmj")
 initial_mass_g = 400.0
-density_g_per_ml = 0.8
-is_strong = false
-powder_color = Color(1, 1, 1, 1)
 MAX_FILL_ML = 1000.0
 EMPTY_MASS = 0.2

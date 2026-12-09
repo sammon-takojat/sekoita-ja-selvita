@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="LiquidDefinition" format=3 uid="uid://crtsovvv7owwp"]
+
+[ext_resource type="Script" uid="uid://3b1ta6f5xusr" path="res://Scripts/Resources/liquid_definition.gd" id="1_wdhsr"]
+
+[resource]
+script = ExtResource("1_wdhsr")
+type = 1
+pH = 1.0
+display_name = "Suolahappo"
+metadata/_custom_type_script = "uid://3b1ta6f5xusr"
