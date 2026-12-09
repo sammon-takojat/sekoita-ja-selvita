@@ -5,6 +5,8 @@
 [ext_resource type="Script" uid="uid://d3v6xcof63ek0" path="res://Scripts/Resources/conditions/transition_condition.gd" id="3_orjau"]
 [ext_resource type="Script" uid="uid://cbn8583ka3woi" path="res://Scripts/Resources/conditions/quantity_condition.gd" id="4_7kwvw"]
 [ext_resource type="Resource" uid="uid://ee6mlo5jkna6" path="res://Scripts/Resources/ProductDefinitions/state_sugar_water.tres" id="5_js83b"]
+[ext_resource type="Script" uid="uid://d3bn1hqqq4cc" path="res://Scripts/Resources/conditions/measurement_condition.gd" id="6_js83b"]
+[ext_resource type="Resource" uid="uid://b8ahxb16lntto" path="res://Scripts/Resources/ProductDefinitions/state_ph_adjusted_water.tres" id="7_m67vb"]
 
 [sub_resource type="Resource" id="Resource_orjau"]
 script = ExtResource("4_7kwvw")
@@ -25,9 +27,29 @@ conditions = Array[ExtResource("3_orjau")]([SubResource("Resource_orjau"), SubRe
 required_duration_s = 2.0
 metadata/_custom_type_script = "uid://dbwb7uwi7nufo"
 
+[sub_resource type="Resource" id="Resource_1p7mq"]
+script = ExtResource("6_js83b")
+measurement_key = &"ph"
+min_value = 3.4
+max_value = 4.2
+metadata/_custom_type_script = "uid://d3bn1hqqq4cc"
+
+[sub_resource type="Resource" id="Resource_dxta8"]
+script = ExtResource("4_7kwvw")
+quantity_key = &"liquid:WATER"
+target_amount = 15.0
+metadata/_custom_type_script = "uid://cbn8583ka3woi"
+
+[sub_resource type="Resource" id="Resource_m67vb"]
+script = ExtResource("2_iilmr")
+next_state = ExtResource("7_m67vb")
+conditions = Array[ExtResource("3_orjau")]([SubResource("Resource_1p7mq"), SubResource("Resource_dxta8")])
+required_duration_s = 1.0
+metadata/_custom_type_script = "uid://dbwb7uwi7nufo"
+
 [resource]
 script = ExtResource("1_2jhk1")
 type = 1
 display_name = "Vesi"
-transitions = Array[ExtResource("2_iilmr")]([SubResource("Resource_js83b")])
+transitions = Array[ExtResource("2_iilmr")]([SubResource("Resource_js83b"), SubResource("Resource_m67vb")])
 metadata/_custom_type_script = "uid://cqfvl2o7wvajs"

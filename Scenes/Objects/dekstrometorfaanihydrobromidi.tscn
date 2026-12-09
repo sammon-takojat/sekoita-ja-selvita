@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://dqjebp0rip0hc"]
 
 [ext_resource type="Script" uid="uid://b2vl7tehu1iil" path="res://Scripts/Resources/powder_container.gd" id="1_ej8qx"]
+[ext_resource type="Resource" uid="uid://bsatf30awrqbo" path="res://Scripts/Resources/ReagentTypes/PowderTypes/dextrometorphanhydrobromide.tres" id="2_t2rnl"]
 [ext_resource type="Shader" uid="uid://bi8g7ss0y2484" path="res://Shaders/powder.gdshader" id="3_4ciu6"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s7wt5"]
@@ -100,6 +101,7 @@ radius = 0.02
 
 [node name="Node3D" type="RigidBody3D" unique_id=110454807 node_paths=PackedStringArray("mesh")]
 script = ExtResource("1_ej8qx")
+powder_definition = ExtResource("2_t2rnl")
 mesh = NodePath("acidbottle/powder_mesh")
 
 [node name="acidbottle" type="Node3D" parent="." unique_id=1582821650]

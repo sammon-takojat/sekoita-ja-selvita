@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="LiquidProductDefinition" format=3 uid="uid://b8ahxb16lntto"]
+
+[ext_resource type="Script" uid="uid://cqfvl2o7wvajs" path="res://Scripts/Resources/liquid_product_definition.gd" id="1_23gol"]
+[ext_resource type="Script" uid="uid://dbwb7uwi7nufo" path="res://Scripts/Resources/liquid_transition.gd" id="2_ipteo"]
+[ext_resource type="Script" uid="uid://d3v6xcof63ek0" path="res://Scripts/Resources/conditions/transition_condition.gd" id="3_hc41h"]
+[ext_resource type="Script" uid="uid://cbn8583ka3woi" path="res://Scripts/Resources/conditions/quantity_condition.gd" id="4_wovjg"]
+[ext_resource type="Script" uid="uid://d3bn1hqqq4cc" path="res://Scripts/Resources/conditions/measurement_condition.gd" id="5_1bbc5"]
+[ext_resource type="Resource" uid="uid://dgiksdh0idas5" path="res://Scripts/Resources/ProductDefinitions/state_dmhb_added.tres" id="6_w2l75"]
+
+[sub_resource type="Resource" id="Resource_rbkux"]
+script = ExtResource("4_wovjg")
+quantity_key = &"powder:DEXTROMETORPHANHYDROBROMIDE"
+target_amount = 0.4
+metadata/_custom_type_script = "uid://cbn8583ka3woi"
+
+[sub_resource type="Resource" id="Resource_mm5y2"]
+script = ExtResource("5_1bbc5")
+measurement_key = &"ph"
+min_value = 3.4
+max_value = 4.2
+metadata/_custom_type_script = "uid://d3bn1hqqq4cc"
+
+[sub_resource type="Resource" id="Resource_6joyy"]
+script = ExtResource("2_ipteo")
+next_state = ExtResource("6_w2l75")
+conditions = Array[ExtResource("3_hc41h")]([SubResource("Resource_rbkux"), SubResource("Resource_mm5y2")])
+required_duration_s = 1.0
+metadata/_custom_type_script = "uid://dbwb7uwi7nufo"
+
+[resource]
+script = ExtResource("1_23gol")
+type = 5
+display_name = "pH säädetty vesi"
+transitions = Array[ExtResource("2_ipteo")]([SubResource("Resource_6joyy")])
+metadata/_custom_type_script = "uid://cqfvl2o7wvajs"

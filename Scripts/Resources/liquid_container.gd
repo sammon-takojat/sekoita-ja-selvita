@@ -32,44 +32,38 @@ func _ready():
 	liquid.initialize(fill_amount_ml, liquid_definition, MAX_FILL_ML, mesh)
 	reagent = liquid
 
+func _sync_mass() -> void:
+	var liquid := reagent as Liquid
+	if liquid != null:
+		fill_amount_ml = liquid.get_fill_amount()
+		mass = EMPTY_MASS + (liquid.get_total_contents_mass_g() / 1000.0)
+	else:
+		var fill_percent = fill_amount_ml / MAX_FILL_ML
+		mass = lerp(EMPTY_MASS, EMPTY_MASS + FULL_LIQUID_MASS, fill_percent)
+	emit_signal("mass_changed")
+
 func _process(delta: float) -> void:
 	var liquid := reagent as Liquid
 	if liquid != null:
 		liquid.tick(delta)
 		
 
-func calculate_mass(amount_ml: float):
-	fill_amount_ml = clamp(
-		fill_amount_ml + amount_ml,
-		0.0,
-		MAX_FILL_ML
-	)
-	var fill_percent = fill_amount_ml / MAX_FILL_ML
-	
-	mass = lerp(
-		EMPTY_MASS,
-		EMPTY_MASS + FULL_LIQUID_MASS,
-		fill_percent
-	)
-	emit_signal("mass_changed")
-
 func add_reagent(amount_ml: float, molarity: float, is_base: bool):
 	reagent.add_reagent(amount_ml, molarity, is_base)
 
-	calculate_mass(amount_ml)
+	_sync_mass()
 	
 func add_liquid(liquid: Liquid):
 	var accepted_ml: float = reagent.add_liquid(liquid)
-	calculate_mass(liquid._fill_amount_ml)
+	liquid_definition = reagent.definition
 	fill_amount_ml = reagent._fill_amount_ml
 	added.append(liquid.definition)
+	_sync_mass()
 	return accepted_ml
 
 func remove_liquid(amount_ml: float) -> Liquid:
 	var removed: Liquid = reagent.remove_liquid(amount_ml)
-	if removed != null:
-		calculate_mass(-removed._fill_amount_ml)
-	fill_amount_ml = reagent._fill_amount_ml
+	_sync_mass()
 	return removed
 
 func add_powder(incoming: Powder) -> float:
@@ -77,10 +71,8 @@ func add_powder(incoming: Powder) -> float:
 	if liquid == null:
 		return 0.0
 	var dissolved := liquid.dissolve_powder(incoming)
-	fill_amount_ml = liquid.get_fill_amount()
-	mass = EMPTY_MASS + (liquid.get_total_contents_mass_g() / 1000.0)
-	emit_signal("mass_changed")
 	added.append(incoming.definition)
+	_sync_mass()
 	return dissolved
 	
 func is_liquid() -> bool:

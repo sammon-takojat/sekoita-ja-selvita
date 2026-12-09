@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="LiquidProductDefinition" format=3 uid="uid://crwp4dupvpwmf"]
+
+[ext_resource type="Script" uid="uid://cqfvl2o7wvajs" path="res://Scripts/Resources/liquid_product_definition.gd" id="1_quh8f"]
+[ext_resource type="Script" uid="uid://dbwb7uwi7nufo" path="res://Scripts/Resources/liquid_transition.gd" id="2_ld746"]
+
+[resource]
+script = ExtResource("1_quh8f")
+type = 7
+display_name = "Valmis anisvesi liuos"
+metadata/_custom_type_script = "uid://cqfvl2o7wvajs"

@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="LiquidProductDefinition" format=3 uid="uid://bjqkjwqflghoy"]
 
+[ext_resource type="Resource" uid="uid://dkp6ud7hqsfhm" path="res://Scripts/Resources/ReagentTypes/LiquidTypes/sugarsyrup.tres" id="1_3sdw0"]
 [ext_resource type="Script" uid="uid://cqfvl2o7wvajs" path="res://Scripts/Resources/liquid_product_definition.gd" id="1_52awe"]
 [ext_resource type="Script" uid="uid://dbwb7uwi7nufo" path="res://Scripts/Resources/liquid_transition.gd" id="2_3sdw0"]
 
@@ -7,4 +8,5 @@
 script = ExtResource("1_52awe")
 type = 3
 display_name = "Sokeri siirappi"
+resulting_definition = ExtResource("1_3sdw0")
 metadata/_custom_type_script = "uid://cqfvl2o7wvajs"

@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://op5ijkgp0cin" path="res://Assets/Models/Sugarcontainer.glb" id="1_xhgv2"]
 [ext_resource type="Script" uid="uid://b2vl7tehu1iil" path="res://Scripts/Resources/powder_container.gd" id="2_am8qo"]
 [ext_resource type="Shader" uid="uid://bi8g7ss0y2484" path="res://Shaders/powder.gdshader" id="3_kk6rb"]
+[ext_resource type="Resource" uid="uid://bbmyry6vjl3kx" path="res://Scripts/Resources/ReagentTypes/PowderTypes/sugar.tres" id="3_qlhwc"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s2de1"]
 resource_name = "Glass"
@@ -92,13 +93,14 @@ height = 0.22018433
 
 [node name="Sugarcontainer" unique_id=1324087991 node_paths=PackedStringArray("mesh") groups=["pickable"] instance=ExtResource("1_xhgv2")]
 script = ExtResource("2_am8qo")
+powder_definition = ExtResource("3_qlhwc")
 mesh = NodePath("powder_mesh")
 
-[node name="Cylinder" parent="." index="0" unique_id=1094460303]
+[node name="Cylinder" parent="." index="0" unique_id=1576840828]
 transform = Transform3D(0.65, 0, 0, 0, 0.65, 0, 0, 0, 0.65, 0, 0.10575098, 0)
 mesh = SubResource("ArrayMesh_am8qo")
 
-[node name="Cylinder_001" parent="." index="1" unique_id=556526869]
+[node name="Cylinder_001" parent="." index="1" unique_id=1188875183]
 transform = Transform3D(0.65, 0, 0, 0, 0.65, 0, 0, 0, 0.65, 0, 0.10449803, 0)
 mesh = SubResource("ArrayMesh_qlhwc")
 

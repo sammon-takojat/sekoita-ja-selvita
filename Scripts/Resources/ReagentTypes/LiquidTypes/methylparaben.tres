@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LiquidDefinition" format=3 uid="uid://mla0m01axxbt"]
+
+[ext_resource type="Script" uid="uid://3b1ta6f5xusr" path="res://Scripts/Resources/liquid_definition.gd" id="1_hcrsi"]
+
+[resource]
+script = ExtResource("1_hcrsi")
+type = 4
+pH = 5.8
+density_g_per_ml = 0.84
+weak_species_molarity = 0.55
+weak_species_pka = 8.4
+display_name = "Metyyliparahydroksibentsoaatti"
+metadata/_custom_type_script = "uid://3b1ta6f5xusr"

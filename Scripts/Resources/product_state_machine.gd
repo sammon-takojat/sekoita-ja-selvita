@@ -7,6 +7,8 @@ var current_state: LiquidProductDefinition
 var _active_transition: LiquidTransition
 var _elapsed_time := 0.0
 
+var _debug_accum := 0.0
+
 func _init(initial_state: LiquidProductDefinition) -> void:
 	current_state = initial_state
 
@@ -24,6 +26,12 @@ func update(context: ProcessContext, delta: float) -> void:
 	if matching_transition == null:
 		_active_transition = null
 		_elapsed_time = 0.0
+		_debug_accum += delta
+		if _debug_accum >= 1.0:
+			_debug_accum = 0.0
+			for t in current_state.transitions:
+				if t != null:
+					print(t.debug_summary(context))
 		return
 
 	if matching_transition != _active_transition:
