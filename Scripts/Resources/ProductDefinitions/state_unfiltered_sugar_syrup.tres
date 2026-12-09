@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="LiquidProductDefinition" format=3 uid="uid://bej5emhy1cc3g"]
+
+[ext_resource type="Script" uid="uid://cqfvl2o7wvajs" path="res://Scripts/Resources/liquid_product_definition.gd" id="1_d0d2p"]
+[ext_resource type="Script" uid="uid://dbwb7uwi7nufo" path="res://Scripts/Resources/liquid_transition.gd" id="2_udepf"]
+[ext_resource type="Script" uid="uid://d3v6xcof63ek0" path="res://Scripts/Resources/conditions/transition_condition.gd" id="3_0mwtu"]
+[ext_resource type="Script" uid="uid://dkb6pen41jbwd" path="res://Scripts/Resources/conditions/action_condition.gd" id="4_s4cwy"]
+[ext_resource type="Resource" uid="uid://bjqkjwqflghoy" path="res://Scripts/Resources/ProductDefinitions/state_sugar_syrup.tres" id="5_m4nsp"]
+
+[sub_resource type="Resource" id="Resource_gwkkg"]
+script = ExtResource("4_s4cwy")
+action = &"action:FILTER"
+metadata/_custom_type_script = "uid://dkb6pen41jbwd"
+
+[sub_resource type="Resource" id="Resource_0mwtu"]
+script = ExtResource("2_udepf")
+next_state = ExtResource("5_m4nsp")
+conditions = Array[ExtResource("3_0mwtu")]([SubResource("Resource_gwkkg")])
+metadata/_custom_type_script = "uid://dbwb7uwi7nufo"
+
+[resource]
+script = ExtResource("1_d0d2p")
+type = 3
+display_name = "Suodattamaton sokeri siirappi"
+transitions = Array[ExtResource("2_udepf")]([SubResource("Resource_0mwtu")])
+metadata/_custom_type_script = "uid://cqfvl2o7wvajs"

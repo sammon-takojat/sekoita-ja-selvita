@@ -3,16 +3,29 @@
 [ext_resource type="Script" uid="uid://cqfvl2o7wvajs" path="res://Scripts/Resources/liquid_product_definition.gd" id="1_6tmti"]
 [ext_resource type="Script" uid="uid://dbwb7uwi7nufo" path="res://Scripts/Resources/liquid_transition.gd" id="2_dwdtb"]
 [ext_resource type="Script" uid="uid://d3v6xcof63ek0" path="res://Scripts/Resources/conditions/transition_condition.gd" id="3_45b7t"]
-[ext_resource type="Resource" uid="uid://bjqkjwqflghoy" path="res://Scripts/Resources/ProductDefinitions/state_sugar_syrup.tres" id="4_nohsl"]
+[ext_resource type="Script" uid="uid://dkb6pen41jbwd" path="res://Scripts/Resources/conditions/action_condition.gd" id="4_f7n24"]
+[ext_resource type="Resource" uid="uid://bej5emhy1cc3g" path="res://Scripts/Resources/ProductDefinitions/state_unfiltered_sugar_syrup.tres" id="5_nohsl"]
 
-[sub_resource type="Resource" id="Resource_odspu"]
+[sub_resource type="Resource" id="Resource_tj8kd"]
+script = ExtResource("4_f7n24")
+action = &"action:HEAT"
+metadata/_custom_type_script = "uid://dkb6pen41jbwd"
+
+[sub_resource type="Resource" id="Resource_8r8ws"]
+script = ExtResource("4_f7n24")
+action = &"action:STIR"
+metadata/_custom_type_script = "uid://dkb6pen41jbwd"
+
+[sub_resource type="Resource" id="Resource_f7n24"]
 script = ExtResource("2_dwdtb")
-next_state = ExtResource("4_nohsl")
+next_state = ExtResource("5_nohsl")
+conditions = Array[ExtResource("3_45b7t")]([SubResource("Resource_tj8kd"), SubResource("Resource_8r8ws")])
+required_duration_s = 5.0
 metadata/_custom_type_script = "uid://dbwb7uwi7nufo"
 
 [resource]
 script = ExtResource("1_6tmti")
 type = 2
 display_name = "Sokeri vesi"
-transitions = Array[ExtResource("2_dwdtb")]([SubResource("Resource_odspu")])
+transitions = Array[ExtResource("2_dwdtb")]([SubResource("Resource_f7n24")])
 metadata/_custom_type_script = "uid://cqfvl2o7wvajs"

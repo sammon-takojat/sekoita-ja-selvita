@@ -43,7 +43,6 @@ func initialize(initial_ml: float, liquid_definition: LiquidDefinition, max_fill
 	
 	if _fill_amount_ml > 0.0 and definition != null and definition.type != ResourceTypes.LiquidTypes.EMPTY and liquid_definition.initial_product_state != null:
 		var key := StringName("liquid:" + str(ResourceTypes.LiquidTypes.keys()[definition.type]))
-		print(key)
 		process_context.set_quantity(key, _fill_amount_ml)
 	
 	_sync_context_measurements()

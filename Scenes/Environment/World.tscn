@@ -24,7 +24,14 @@
 [ext_resource type="PackedScene" uid="uid://dtoem3sqn16jl" path="res://Scenes/Objects/Bowl.tscn" id="19_0xsra"]
 [ext_resource type="Resource" uid="uid://crtsovvv7owwp" path="res://Scripts/Resources/ReagentTypes/LiquidTypes/hcl.tres" id="19_8msvs"]
 [ext_resource type="PackedScene" uid="uid://443duf8cic4a" path="res://Scenes/Objects/sugarcontainer.tscn" id="20_bxk4y"]
+[ext_resource type="Script" uid="uid://cqfvl2o7wvajs" path="res://Scripts/Resources/liquid_product_definition.gd" id="24_hmhmd"]
 [ext_resource type="Resource" uid="uid://bbmyry6vjl3kx" path="res://Scripts/Resources/ReagentTypes/PowderTypes/sugar.tres" id="25_fckmj"]
+[ext_resource type="Script" uid="uid://dbwb7uwi7nufo" path="res://Scripts/Resources/liquid_transition.gd" id="25_x082t"]
+[ext_resource type="Script" uid="uid://d3v6xcof63ek0" path="res://Scripts/Resources/conditions/transition_condition.gd" id="26_hr8p4"]
+[ext_resource type="Script" uid="uid://cbn8583ka3woi" path="res://Scripts/Resources/conditions/quantity_condition.gd" id="27_cgdnl"]
+[ext_resource type="Script" uid="uid://dkb6pen41jbwd" path="res://Scripts/Resources/conditions/action_condition.gd" id="28_mbn5k"]
+[ext_resource type="Resource" uid="uid://bjqkjwqflghoy" path="res://Scripts/Resources/ProductDefinitions/state_sugar_syrup.tres" id="29_6loy4"]
+[ext_resource type="Script" uid="uid://3b1ta6f5xusr" path="res://Scripts/Resources/liquid_definition.gd" id="30_hhn70"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_bxk4y"]
 panorama = ExtResource("1_0xdd7")
@@ -37,6 +44,81 @@ background_mode = 2
 sky = SubResource("Sky_0xsra")
 sky_rotation = Vector3(0, 0, -0.017453292)
 glow_enabled = true
+
+[sub_resource type="Resource" id="Resource_orjau"]
+script = ExtResource("27_cgdnl")
+quantity_key = &"liquid:WATER"
+target_amount = 110.0
+metadata/_custom_type_script = "uid://cbn8583ka3woi"
+
+[sub_resource type="Resource" id="Resource_7kwvw"]
+script = ExtResource("27_cgdnl")
+quantity_key = &"powder:SUGAR"
+target_amount = 20.0
+metadata/_custom_type_script = "uid://cbn8583ka3woi"
+
+[sub_resource type="Resource" id="Resource_tj8kd"]
+script = ExtResource("28_mbn5k")
+action = &"action:HEAT"
+metadata/_custom_type_script = "uid://dkb6pen41jbwd"
+
+[sub_resource type="Resource" id="Resource_8r8ws"]
+script = ExtResource("28_mbn5k")
+action = &"action:STIR"
+metadata/_custom_type_script = "uid://dkb6pen41jbwd"
+
+[sub_resource type="Resource" id="Resource_gwkkg"]
+script = ExtResource("28_mbn5k")
+action = &"action:FILTER"
+metadata/_custom_type_script = "uid://dkb6pen41jbwd"
+
+[sub_resource type="Resource" id="Resource_rqcw8"]
+script = ExtResource("25_x082t")
+next_state = ExtResource("29_6loy4")
+conditions = Array[ExtResource("26_hr8p4")]([SubResource("Resource_gwkkg")])
+required_duration_s = 1.0
+metadata/_custom_type_script = "uid://dbwb7uwi7nufo"
+
+[sub_resource type="Resource" id="Resource_dewlq"]
+script = ExtResource("24_hmhmd")
+type = 3
+display_name = "Suodattamaton sokeri siirappi"
+transitions = Array[ExtResource("25_x082t")]([SubResource("Resource_rqcw8")])
+metadata/_custom_type_script = "uid://cqfvl2o7wvajs"
+
+[sub_resource type="Resource" id="Resource_degei"]
+script = ExtResource("25_x082t")
+next_state = SubResource("Resource_dewlq")
+conditions = Array[ExtResource("26_hr8p4")]([SubResource("Resource_tj8kd"), SubResource("Resource_8r8ws")])
+required_duration_s = 5.0
+metadata/_custom_type_script = "uid://dbwb7uwi7nufo"
+
+[sub_resource type="Resource" id="Resource_yf4er"]
+script = ExtResource("24_hmhmd")
+type = 2
+display_name = "Sokeri vesi"
+transitions = Array[ExtResource("25_x082t")]([SubResource("Resource_degei")])
+metadata/_custom_type_script = "uid://cqfvl2o7wvajs"
+
+[sub_resource type="Resource" id="Resource_qm4hw"]
+script = ExtResource("25_x082t")
+next_state = SubResource("Resource_yf4er")
+conditions = Array[ExtResource("26_hr8p4")]([SubResource("Resource_orjau"), SubResource("Resource_7kwvw")])
+required_duration_s = 2.0
+metadata/_custom_type_script = "uid://dbwb7uwi7nufo"
+
+[sub_resource type="Resource" id="Resource_jsu8b"]
+script = ExtResource("24_hmhmd")
+type = 1
+display_name = "Vesi"
+transitions = Array[ExtResource("25_x082t")]([SubResource("Resource_qm4hw")])
+metadata/_custom_type_script = "uid://cqfvl2o7wvajs"
+
+[sub_resource type="Resource" id="Resource_6aixi"]
+script = ExtResource("30_hhn70")
+initial_product_state = SubResource("Resource_jsu8b")
+display_name = "Vesi"
+metadata/_custom_type_script = "uid://3b1ta6f5xusr"
 
 [node name="World" type="Node3D" unique_id=1422076585]
 
@@ -130,7 +212,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.1
 
 [node name="Bowl" parent="." unique_id=1064812808 instance=ExtResource("19_0xsra")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18897843, 1.0911282, -3.9175692)
-liquid_definition = ExtResource("5_tj8kd")
+liquid_definition = SubResource("Resource_6aixi")
 fill_amount_ml = 200.0
 
 [node name="Sugarcontainer" parent="." unique_id=1324087991 instance=ExtResource("20_bxk4y")]
