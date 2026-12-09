@@ -142,7 +142,7 @@ func handle_ui():
 		if raycast.get_collider().is_in_group("pickable"):
 			pickup_ui.visible = true
 			if "liquid_definition" in raycast.get_collider() or "powder_definition" in raycast.get_collider():
-				var content = raycast.get_collider().liquid_definition.display_name if raycast.get_collider().is_liquid() else raycast.get_collider().powder_definition.display_name
+				var content = raycast.get_collider().reagent.display_name()
 				content_ui.set_text(content)
 				content_ui.visible = true
 		if raycast.get_collider().name == "pH-paper":

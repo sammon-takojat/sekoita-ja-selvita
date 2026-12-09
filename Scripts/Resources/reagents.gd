@@ -34,3 +34,6 @@ func setup_visual(mesh: MeshInstance3D) -> bool:
 	
 @abstract
 func update_visual() -> void
+
+@abstract
+func display_name() -> String

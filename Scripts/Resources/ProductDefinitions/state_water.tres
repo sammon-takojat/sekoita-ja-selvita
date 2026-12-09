@@ -28,5 +28,6 @@ metadata/_custom_type_script = "uid://dbwb7uwi7nufo"
 [resource]
 script = ExtResource("1_2jhk1")
 type = 1
+display_name = "Vesi"
 transitions = Array[ExtResource("2_iilmr")]([SubResource("Resource_js83b")])
 metadata/_custom_type_script = "uid://cqfvl2o7wvajs"

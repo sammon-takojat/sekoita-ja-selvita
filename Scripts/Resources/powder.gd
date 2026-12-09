@@ -57,6 +57,10 @@ func initialize(
 		)
 	else:
 		update_visual()
+		
+func display_name() -> String:
+	return definition.display_name
+	
 
 
 func initialize_from_contents(

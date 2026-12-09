@@ -58,8 +58,12 @@ func initialize(initial_ml: float, liquid_definition: LiquidDefinition, max_fill
 	
 	update_visual()
 	
-	var state_name = ResourceTypes.LiquidProductTypes.keys()[current_product_state.type] if current_product_state != null else "NULL"
-
+func display_name() -> String:
+	if !current_product_state:
+		return definition.display_name
+	else:
+		return current_product_state.display_name
+	
 func tick(delta: float) -> void:
 	if state_machine == null or _fill_amount_ml <= 0.0:
 		return
