@@ -62,7 +62,7 @@ jobs:
             "WebDeploy/build/index.html"
 
       - name: Upload Web export
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: web-build
           path: WebDeploy/build/
@@ -81,7 +81,7 @@ jobs:
           lfs: true
 
       - name: Download Web export
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v5
         with:
           name: web-build
           path: WebDeploy/build/
