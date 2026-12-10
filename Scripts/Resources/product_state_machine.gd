@@ -27,11 +27,11 @@ func update(context: ProcessContext, delta: float) -> void:
 		_active_transition = null
 		_elapsed_time = 0.0
 		_debug_accum += delta
-		if _debug_accum >= 1.0:
-			_debug_accum = 0.0
-			for t in current_state.transitions:
-				if t != null:
-					print(t.debug_summary(context))
+		#if _debug_accum >= 1.0:
+		#	_debug_accum = 0.0
+		#	for t in current_state.transitions:
+		#		if t != null:
+		#			print(t.debug_summary(context))
 		return
 
 	if matching_transition != _active_transition:

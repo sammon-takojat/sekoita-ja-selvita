@@ -5,6 +5,6 @@
 
 [resource]
 script = ExtResource("1_quh8f")
-type = 7
+type = 8
 display_name = "Valmis anisvesi liuos"
 metadata/_custom_type_script = "uid://cqfvl2o7wvajs"

@@ -144,6 +144,8 @@ fill_amount_ml = 200.0
 
 [node name="Microspoon" parent="." unique_id=371284041 instance=ExtResource("6_p70al")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8322325, 1.1195256, -3.6953464)
+capacity_ml = 0.04
+dispense_amount_ml = 0.04
 
 [node name="Beaker6" parent="." unique_id=1624747027 groups=["hand"] instance=ExtResource("10_kn06e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8858669, 1.212343, -4.316141)
@@ -151,7 +153,7 @@ liquid_definition = ExtResource("7_cgdnl")
 fill_amount_ml = 200.0
 
 [node name="Beaker8" parent="." unique_id=1089617141 groups=["hand"] instance=ExtResource("10_kn06e")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8858669, 1.212343, -3.9499135)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8858669, 1.2283748, -3.0003285)
 liquid_definition = ExtResource("8_hr8p4")
 fill_amount_ml = 200.0
 
@@ -189,7 +191,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.58779764, 1.0967108, -3.97
 [node name="Beaker3" parent="." unique_id=1311886783 groups=["hand"] instance=ExtResource("10_kn06e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.628345, 1.1948626, -4.0912695)
 liquid_definition = ExtResource("5_tj8kd")
-fill_amount_ml = 15.0
+fill_amount_ml = 0.0
 
 [node name="PowderBottle" parent="." unique_id=455590915 groups=["pickable"] instance=ExtResource("12_bwjxt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.352067, 1.1812067, -4.2318625)
@@ -211,6 +213,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.504376, 1.1139591, -4.0506
 [node name="Beaker4" parent="." unique_id=1108983618 groups=["hand"] instance=ExtResource("10_kn06e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00058716536, 1.1898141, -4.303058)
 liquid_definition = ExtResource("19_8msvs")
+fill_amount_ml = 250.0
 
 [node name="Beaker5" parent="." unique_id=1471965788 groups=["hand"] instance=ExtResource("10_kn06e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5447345, 1.1880656, -4.303058)

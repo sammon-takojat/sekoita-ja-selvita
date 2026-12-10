@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://d3v6xcof63ek0" path="res://Scripts/Resources/conditions/transition_condition.gd" id="3_ecdfx"]
 [ext_resource type="Script" uid="uid://cbn8583ka3woi" path="res://Scripts/Resources/conditions/quantity_condition.gd" id="4_5gdx7"]
 [ext_resource type="Script" uid="uid://d3bn1hqqq4cc" path="res://Scripts/Resources/conditions/measurement_condition.gd" id="5_iovso"]
-[ext_resource type="Resource" uid="uid://crwp4dupvpwmf" path="res://Scripts/Resources/ProductDefinitions/state_anise_finished.tres" id="6_0crfh"]
+[ext_resource type="Resource" uid="uid://clplh4orioyi7" path="res://Scripts/Resources/ProductDefinitions/state_syrup_methylparaben_added.tres" id="6_ecdfx"]
 
 [sub_resource type="Resource" id="Resource_m78n7"]
 script = ExtResource("4_5gdx7")
@@ -19,12 +19,6 @@ quantity_key = &"liquid:METHYLPARABEN"
 target_amount = 1.19
 metadata/_custom_type_script = "uid://cbn8583ka3woi"
 
-[sub_resource type="Resource" id="Resource_7xnp2"]
-script = ExtResource("4_5gdx7")
-quantity_key = &"liquid:ANISE"
-target_amount = 25.25
-metadata/_custom_type_script = "uid://cbn8583ka3woi"
-
 [sub_resource type="Resource" id="Resource_rrcpd"]
 script = ExtResource("5_iovso")
 measurement_key = &"ph"
@@ -32,17 +26,10 @@ min_value = 3.7
 max_value = 4.5
 metadata/_custom_type_script = "uid://d3bn1hqqq4cc"
 
-[sub_resource type="Resource" id="Resource_mbn5k"]
-script = ExtResource("5_iovso")
-measurement_key = &"total_mass_g"
-min_value = 98.0
-max_value = 102.0
-metadata/_custom_type_script = "uid://d3bn1hqqq4cc"
-
 [sub_resource type="Resource" id="Resource_wvcv6"]
 script = ExtResource("2_7c4h1")
-next_state = ExtResource("6_0crfh")
-conditions = Array[ExtResource("3_ecdfx")]([SubResource("Resource_m78n7"), SubResource("Resource_usbaf"), SubResource("Resource_7xnp2"), SubResource("Resource_rrcpd"), SubResource("Resource_mbn5k")])
+next_state = ExtResource("6_ecdfx")
+conditions = Array[ExtResource("3_ecdfx")]([SubResource("Resource_m78n7"), SubResource("Resource_usbaf"), SubResource("Resource_rrcpd")])
 required_duration_s = 1.0
 metadata/_custom_type_script = "uid://dbwb7uwi7nufo"
 
