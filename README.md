@@ -11,7 +11,7 @@ Sekoita ja selvitä tulee olemaan opetuspeli Helsingin yliopiston farmasian tied
 ## Linkkejä
 
 [Julkaisupalvelin](https://sekoita-ja-selvita.ext.ocp-prod-0.k8s.it.helsinki.fi/)  
-[Kehityspalvelin](https://excaperoom-ohtu-s2026-pharm-sim.ext.okd-cs-test-0.k8s.cs.helsinki.fi/)  
+[Kehityspalvelin](https://sekoita-ja-selvita-staging.ext.okd-cs-test-0.k8s.cs.helsinki.fi/)  
 [Backlog](https://drive.proton.me/urls/ZQD2XHHWKC#GbkSLRRsKr5N)  
 [OneNote muistiinpanot](https://helsinkifi-my.sharepoint.com/:o:/g/personal/pisapisa_ad_helsinki_fi/IgCs2YqwUDaNQbAolsbqtTVbAeoCNj4NVOvTqRNLHykcqyU)  
 [Definition of Done](Docs/DoD.md)  
