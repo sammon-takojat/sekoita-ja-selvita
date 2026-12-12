@@ -7,7 +7,7 @@ resources:
 nameSuffix: -production
 
 images:
-  - name: ghcr.io/sammon-takojat/pharm-sim
+  - name: sammon-takojat/pharm-sim
     newTag: release
 
 patches:
