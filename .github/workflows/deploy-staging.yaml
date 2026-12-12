@@ -68,7 +68,7 @@ jobs:
           path: WebDeploy/build/
 
   docker:
-    name: Build and Push Docker Image
+    name: Build and Push Staging
     runs-on: ubuntu-24.04
     needs: export-web
     permissions:
@@ -93,7 +93,7 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build and push Docker image
+      - name: Build and Push Docker Image
         uses: docker/build-push-action@v7
         with:
           context: WebDeploy
