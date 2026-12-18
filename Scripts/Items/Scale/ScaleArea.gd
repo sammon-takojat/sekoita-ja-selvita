@@ -8,13 +8,15 @@ signal weight_changed(new_weight: float)
 
 @onready var button = $"../../Button"
 
+#connects all needed signals
 func _ready() -> void:
 	set_monitoring(true)
 	body_entered.connect(add_weight)
 	body_exited.connect(lose_weight)
 	button.pressed.connect(tare)
 
-
+#connects to mass_changed signal on liquidcontainers so that the scale can update it's weight when the container gets more or less liquid
+#adds body to objects_on_scale array
 func add_weight(body: Node3D) -> void:
 	if body is RigidBody3D:
 		if objects_on_scale.has(body):
@@ -26,7 +28,7 @@ func add_weight(body: Node3D) -> void:
 			calculate_weight()
 			weight_changed.emit(weight)
 
-
+#same as previous but reverse
 func lose_weight(body: Node3D) -> void:
 	if body is RigidBody3D:
 		if objects_on_scale.has(body):
@@ -47,11 +49,8 @@ func tare() -> void:
 
 func calculate_weight() -> void:
 	weight = base_weight
-	# print("base weight: " + str(base_weight))
-	# print("before weight: " + str(weight))
 	for object in objects_on_scale:
 		weight += object.mass
-	# print("after weight: " + str(weight))
 	
 
 func on_body_weight_changed() -> void:
