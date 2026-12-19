@@ -11,10 +11,13 @@ uniform float fade = 0.005;
 
 varying vec3 local_position;
 
+// gets the local position of the vertex and stores it for use in the fragments shader
+// the VERTEX built-in in the fragment shader is in view space and not local
 void vertex() {
     local_position = VERTEX;
 }
 
+//checks distance from the hit position and gets strength based on that and multiplies the pH color by the strength and mixes with base_color
 void fragment() {
 	float dist = distance(local_position, hit_position);
 	

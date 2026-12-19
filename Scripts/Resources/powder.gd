@@ -57,6 +57,10 @@ func initialize(
 		)
 	else:
 		update_visual()
+		
+func display_name() -> String:
+	return definition.display_name
+	
 
 
 func initialize_from_contents(
@@ -144,6 +148,7 @@ func remove_powder(amount_g: float) -> Powder:
 	update_visual()
 
 	var sample := Powder.new()
+	sample.definition = definition
 	sample.initialize_from_contents(
 		removed_mass,
 		removed_moles,
@@ -164,6 +169,9 @@ func add_powder(other: Powder) -> float:
 
 	if accepted_vol <= 0.0:
 		return 0.0
+		
+	if definition == null and other.definition != null:
+		definition = other.definition
 
 	var fraction := accepted_vol / other._bulk_volume_ml
 	var transferred_mass := other._mass_g * fraction

@@ -4,9 +4,14 @@
 [ext_resource type="PackedScene" uid="uid://dodpev3657a8c" path="res://Scenes/Player/Player.tscn" id="1_5cjrv"]
 [ext_resource type="PackedScene" uid="uid://y5m6i88xx7s4" path="res://Scenes/Objects/pH-paper.tscn" id="2_j0p05"]
 [ext_resource type="PackedScene" uid="uid://bns0g1yp8sxjy" path="res://Scenes/Objects/pasteur-pipette.tscn" id="3_5nsto"]
+[ext_resource type="Resource" uid="uid://0olvmi836d5h" path="res://Scripts/Resources/ReagentTypes/LiquidTypes/anise.tres" id="5_hr8p4"]
 [ext_resource type="PackedScene" uid="uid://c1kmairclhic0" path="res://Scenes/Objects/Spoon.tscn" id="5_p70al"]
+[ext_resource type="Resource" uid="uid://dxn10vpvsda5s" path="res://Scripts/Resources/ReagentTypes/LiquidTypes/water.tres" id="5_tj8kd"]
 [ext_resource type="PackedScene" uid="uid://c2becs3fsshs5" path="res://Scenes/Objects/Microspoon.tscn" id="6_p70al"]
+[ext_resource type="Resource" uid="uid://cs34ps5cbfx7n" path="res://Scripts/Resources/ReagentTypes/LiquidTypes/ammonanise.tres" id="7_cgdnl"]
 [ext_resource type="PackedScene" uid="uid://bjv605u7u5288" path="res://Scenes/Objects/Spatula.tscn" id="7_y7y61"]
+[ext_resource type="Resource" uid="uid://dkp6ud7hqsfhm" path="res://Scripts/Resources/ReagentTypes/LiquidTypes/sugarsyrup.tres" id="8_hr8p4"]
+[ext_resource type="Resource" uid="uid://mla0m01axxbt" path="res://Scripts/Resources/ReagentTypes/LiquidTypes/methylparaben.tres" id="8_mbn5k"]
 [ext_resource type="PackedScene" uid="uid://c2ypk0urkfe5w" path="res://Scenes/Objects/Rod.tscn" id="9_7yo87"]
 [ext_resource type="PackedScene" uid="uid://buquofvaax58p" path="res://Scenes/Objects/BeakerLiquid.tscn" id="10_kn06e"]
 [ext_resource type="PackedScene" uid="uid://ui8xi7bokueq" path="res://Scenes/Objects/Scale.tscn" id="10_ti1bm"]
@@ -20,7 +25,15 @@
 [ext_resource type="PackedScene" uid="uid://d7elm226jgeh" path="res://Scenes/UI/UI.tscn" id="17_hgi6u"]
 [ext_resource type="PackedScene" uid="uid://dfogcwsryjmfq" path="res://Scenes/Environment/kylpyamme.tscn" id="18_0xdd7"]
 [ext_resource type="PackedScene" uid="uid://dtoem3sqn16jl" path="res://Scenes/Objects/Bowl.tscn" id="19_0xsra"]
+[ext_resource type="Resource" uid="uid://crtsovvv7owwp" path="res://Scripts/Resources/ReagentTypes/LiquidTypes/hcl.tres" id="19_8msvs"]
 [ext_resource type="PackedScene" uid="uid://443duf8cic4a" path="res://Scenes/Objects/sugarcontainer.tscn" id="20_bxk4y"]
+[ext_resource type="Script" uid="uid://cqfvl2o7wvajs" path="res://Scripts/Resources/liquid_product_definition.gd" id="24_hmhmd"]
+[ext_resource type="Script" uid="uid://dbwb7uwi7nufo" path="res://Scripts/Resources/liquid_transition.gd" id="25_x082t"]
+[ext_resource type="Script" uid="uid://d3v6xcof63ek0" path="res://Scripts/Resources/conditions/transition_condition.gd" id="26_hr8p4"]
+[ext_resource type="Script" uid="uid://cbn8583ka3woi" path="res://Scripts/Resources/conditions/quantity_condition.gd" id="27_cgdnl"]
+[ext_resource type="Script" uid="uid://dkb6pen41jbwd" path="res://Scripts/Resources/conditions/action_condition.gd" id="28_mbn5k"]
+[ext_resource type="Resource" uid="uid://bjqkjwqflghoy" path="res://Scripts/Resources/ProductDefinitions/state_sugar_syrup.tres" id="29_6loy4"]
+[ext_resource type="Script" uid="uid://3b1ta6f5xusr" path="res://Scripts/Resources/liquid_definition.gd" id="30_hhn70"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_bxk4y"]
 panorama = ExtResource("1_0xdd7")
@@ -34,6 +47,81 @@ sky = SubResource("Sky_0xsra")
 sky_rotation = Vector3(0, 0, -0.017453292)
 glow_enabled = true
 
+[sub_resource type="Resource" id="Resource_orjau"]
+script = ExtResource("27_cgdnl")
+quantity_key = &"liquid:WATER"
+target_amount = 110.0
+metadata/_custom_type_script = "uid://cbn8583ka3woi"
+
+[sub_resource type="Resource" id="Resource_7kwvw"]
+script = ExtResource("27_cgdnl")
+quantity_key = &"powder:SUGAR"
+target_amount = 20.0
+metadata/_custom_type_script = "uid://cbn8583ka3woi"
+
+[sub_resource type="Resource" id="Resource_tj8kd"]
+script = ExtResource("28_mbn5k")
+action = &"action:HEAT"
+metadata/_custom_type_script = "uid://dkb6pen41jbwd"
+
+[sub_resource type="Resource" id="Resource_8r8ws"]
+script = ExtResource("28_mbn5k")
+action = &"action:STIR"
+metadata/_custom_type_script = "uid://dkb6pen41jbwd"
+
+[sub_resource type="Resource" id="Resource_gwkkg"]
+script = ExtResource("28_mbn5k")
+action = &"action:FILTER"
+metadata/_custom_type_script = "uid://dkb6pen41jbwd"
+
+[sub_resource type="Resource" id="Resource_rqcw8"]
+script = ExtResource("25_x082t")
+next_state = ExtResource("29_6loy4")
+conditions = Array[ExtResource("26_hr8p4")]([SubResource("Resource_gwkkg")])
+required_duration_s = 1.0
+metadata/_custom_type_script = "uid://dbwb7uwi7nufo"
+
+[sub_resource type="Resource" id="Resource_dewlq"]
+script = ExtResource("24_hmhmd")
+type = 3
+display_name = "Suodattamaton sokeri siirappi"
+transitions = Array[ExtResource("25_x082t")]([SubResource("Resource_rqcw8")])
+metadata/_custom_type_script = "uid://cqfvl2o7wvajs"
+
+[sub_resource type="Resource" id="Resource_degei"]
+script = ExtResource("25_x082t")
+next_state = SubResource("Resource_dewlq")
+conditions = Array[ExtResource("26_hr8p4")]([SubResource("Resource_tj8kd"), SubResource("Resource_8r8ws")])
+required_duration_s = 5.0
+metadata/_custom_type_script = "uid://dbwb7uwi7nufo"
+
+[sub_resource type="Resource" id="Resource_yf4er"]
+script = ExtResource("24_hmhmd")
+type = 2
+display_name = "Sokeri vesi"
+transitions = Array[ExtResource("25_x082t")]([SubResource("Resource_degei")])
+metadata/_custom_type_script = "uid://cqfvl2o7wvajs"
+
+[sub_resource type="Resource" id="Resource_qm4hw"]
+script = ExtResource("25_x082t")
+next_state = SubResource("Resource_yf4er")
+conditions = Array[ExtResource("26_hr8p4")]([SubResource("Resource_orjau"), SubResource("Resource_7kwvw")])
+required_duration_s = 2.0
+metadata/_custom_type_script = "uid://dbwb7uwi7nufo"
+
+[sub_resource type="Resource" id="Resource_jsu8b"]
+script = ExtResource("24_hmhmd")
+type = 1
+display_name = "Vesi"
+transitions = Array[ExtResource("25_x082t")]([SubResource("Resource_qm4hw")])
+metadata/_custom_type_script = "uid://cqfvl2o7wvajs"
+
+[sub_resource type="Resource" id="Resource_6aixi"]
+script = ExtResource("30_hhn70")
+initial_product_state = SubResource("Resource_jsu8b")
+display_name = "Vesi"
+metadata/_custom_type_script = "uid://3b1ta6f5xusr"
+
 [node name="World" type="Node3D" unique_id=1422076585]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1297473127]
@@ -44,26 +132,43 @@ shadow_enabled = true
 environment = SubResource("Environment_5nsto")
 
 [node name="Room" parent="." unique_id=166548899 instance=ExtResource("12_3c8se")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0018377304, 0.01047039, 0.006450653)
 
 [node name="Player" parent="." unique_id=230790486 instance=ExtResource("1_5cjrv")]
 transform = Transform3D(-9.934766e-08, 0, 1, 0, 1, 0, -1, 0, -9.934766e-08, 3.287603, 0.90788496, -6.757708)
 
 [node name="Beaker" parent="." unique_id=76055100 groups=["hand"] instance=ExtResource("10_kn06e")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.201499, 1.194086, -4.018691)
-pH = 1.0
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1983515, 1.194086, -4.2129097)
+liquid_definition = ExtResource("5_hr8p4")
 fill_amount_ml = 200.0
 
 [node name="Microspoon" parent="." unique_id=371284041 instance=ExtResource("6_p70al")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8322325, 1.1195256, -3.6953464)
+capacity_ml = 0.04
+dispense_amount_ml = 0.04
+
+[node name="Beaker6" parent="." unique_id=1624747027 groups=["hand"] instance=ExtResource("10_kn06e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8858669, 1.212343, -4.316141)
+liquid_definition = ExtResource("7_cgdnl")
+fill_amount_ml = 200.0
+
+[node name="Beaker8" parent="." unique_id=1089617141 groups=["hand"] instance=ExtResource("10_kn06e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8858669, 1.2283748, -3.0003285)
+liquid_definition = ExtResource("8_hr8p4")
+fill_amount_ml = 200.0
+
+[node name="Beaker7" parent="." unique_id=1628201792 groups=["hand"] instance=ExtResource("10_kn06e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5528282, 1.212343, -4.316141)
+liquid_definition = ExtResource("8_mbn5k")
+fill_amount_ml = 200.0
 
 [node name="spoon" parent="." unique_id=2005104949 instance=ExtResource("5_p70al")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.2076735, 1.1109201, -3.8772936)
 
 [node name="Beaker2" parent="." unique_id=1685037594 groups=["hand"] instance=ExtResource("10_kn06e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3807697, 1.1864612, -3.9367328)
-content = "suolahappo"
-pH = 11.0
-fill_amount_ml = 200.0
+liquid_definition = ExtResource("5_tj8kd")
+fill_amount_ml = 250.0
 
 [node name="Pasteur-pipette" parent="." unique_id=436470815 instance=ExtResource("3_5nsto")]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -4.201686, 1.100724, -4.1782722)
@@ -84,15 +189,17 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.9
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.58779764, 1.0967108, -3.9754343)
 
 [node name="Beaker3" parent="." unique_id=1311886783 groups=["hand"] instance=ExtResource("10_kn06e")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9588037, 1.1948626, -4.2324805)
-fill_amount_ml = 100.0
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.628345, 1.1948626, -4.0912695)
+liquid_definition = ExtResource("5_tj8kd")
+fill_amount_ml = 0.0
 
 [node name="PowderBottle" parent="." unique_id=455590915 groups=["pickable"] instance=ExtResource("12_bwjxt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.352067, 1.1266787, -4.2318625)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.352067, 1.1812067, -4.2318625)
 mass = 0.025
 
 [node name="MeasuringCylinder" parent="." unique_id=1479036736 instance=ExtResource("13_bwjtt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.650722, 1.1267945, -4.0603285)
+liquid_definition = ExtResource("5_tj8kd")
 fill_amount_ml = 500.0
 
 [node name="Stand" parent="." unique_id=2068621740 instance=ExtResource("14_jy0m3")]
@@ -104,14 +211,14 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.5
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.504376, 1.1139591, -4.0506306)
 
 [node name="Beaker4" parent="." unique_id=1108983618 groups=["hand"] instance=ExtResource("10_kn06e")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6469603, 1.1898141, -4.303058)
-content = "Vesi"
-pH = 7.0
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00058716536, 1.1898141, -4.303058)
+liquid_definition = ExtResource("19_8msvs")
+fill_amount_ml = 250.0
 
 [node name="Beaker5" parent="." unique_id=1471965788 groups=["hand"] instance=ExtResource("10_kn06e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5447345, 1.1880656, -4.303058)
-content = "Sokerivesi"
-pH = 7.0
+liquid_definition = ExtResource("5_tj8kd")
+fill_amount_ml = 0.0
 
 [node name="Funnel" parent="." unique_id=828524975 groups=["hand"] instance=ExtResource("12_bwjft")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5759413, 1.0964637, -4.089229)
@@ -123,14 +230,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8720913, 1.0472938, -4.244
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.1013064, 1.1724781, -9.431599)
 
 [node name="Bowl" parent="." unique_id=1064812808 instance=ExtResource("19_0xsra")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18897843, 1.0599873, -4.2269278)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18897843, 1.0911282, -3.9175692)
+liquid_definition = SubResource("Resource_6aixi")
 fill_amount_ml = 200.0
 
 [node name="Sugarcontainer" parent="." unique_id=1324087991 instance=ExtResource("20_bxk4y")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1966398, 1.0908664, -3.9274442)
 initial_mass_g = 400.0
-density_g_per_ml = 0.8
-is_strong = false
-powder_color = Color(1, 1, 1, 1)
 MAX_FILL_ML = 1000.0
 EMPTY_MASS = 0.2

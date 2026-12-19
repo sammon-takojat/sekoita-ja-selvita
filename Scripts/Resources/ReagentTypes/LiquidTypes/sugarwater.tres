@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LiquidDefinition" format=3 uid="uid://d0t6t83qrv1eb"]
+
+[ext_resource type="Resource" uid="uid://ee6mlo5jkna6" path="res://Scripts/Resources/ProductDefinitions/state_sugar_water.tres" id="1_3gk4f"]
+[ext_resource type="Script" uid="uid://3b1ta6f5xusr" path="res://Scripts/Resources/liquid_definition.gd" id="1_ufpy1"]
+
+[resource]
+script = ExtResource("1_ufpy1")
+type = 5
+initial_product_state = ExtResource("1_3gk4f")
+density_g_per_ml = 1.08
+display_name = "Sokerivesi"
+metadata/_custom_type_script = "uid://3b1ta6f5xusr"

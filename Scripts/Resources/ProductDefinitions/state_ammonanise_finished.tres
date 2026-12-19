@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="LiquidProductDefinition" format=3 uid="uid://b2a2hthqv8rah"]
+
+[ext_resource type="Script" uid="uid://cqfvl2o7wvajs" path="res://Scripts/Resources/liquid_product_definition.gd" id="1_pxao5"]
+[ext_resource type="Script" uid="uid://dbwb7uwi7nufo" path="res://Scripts/Resources/liquid_transition.gd" id="2_k3o1o"]
+
+[resource]
+script = ExtResource("1_pxao5")
+type = 9
+display_name = "Valmis ammonia anis lious"
+metadata/_custom_type_script = "uid://cqfvl2o7wvajs"
