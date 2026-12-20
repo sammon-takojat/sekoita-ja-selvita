@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="LiquidDefinition" format=3 uid="uid://dkp6ud7hqsfhm"]
+
+[ext_resource type="Script" uid="uid://3b1ta6f5xusr" path="res://Scripts/Resources/liquid_definition.gd" id="1_xga2c"]
+
+[resource]
+script = ExtResource("1_xga2c")
+type = 6
+density_g_per_ml = 1.31
+display_name = "Sokeri siiraappi"
+metadata/_custom_type_script = "uid://3b1ta6f5xusr"

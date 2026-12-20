@@ -4,7 +4,7 @@ kind: Route
 metadata:
   name: pharm-sim
   labels:
-    router: external
+    router: external # "type" for OpenShift and "router" for OKD
 
 spec:
   host: sekoita-ja-selvita-staging.ext.okd-cs-test-0.k8s.cs.helsinki.fi

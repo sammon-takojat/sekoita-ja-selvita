@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="LiquidDefinition" format=3 uid="uid://dxn10vpvsda5s"]
+
+[ext_resource type="Resource" uid="uid://830snvs4l1y4" path="res://Scripts/Resources/ProductDefinitions/state_water.tres" id="1_5k13q"]
+[ext_resource type="Script" uid="uid://3b1ta6f5xusr" path="res://Scripts/Resources/liquid_definition.gd" id="1_6lx01"]
+
+[resource]
+script = ExtResource("1_6lx01")
+initial_product_state = ExtResource("1_5k13q")
+display_name = "Vesi"
+metadata/_custom_type_script = "uid://3b1ta6f5xusr"

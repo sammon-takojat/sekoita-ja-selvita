@@ -2,6 +2,8 @@
 class_name Reagents
 extends Resource
 
+var definition: ReagentDefinition
+
 var _mesh: MeshInstance3D
 var _shader_mat: ShaderMaterial
 
@@ -32,3 +34,6 @@ func setup_visual(mesh: MeshInstance3D) -> bool:
 	
 @abstract
 func update_visual() -> void
+
+@abstract
+func display_name() -> String

@@ -11,9 +11,11 @@ func set_bowl(bowl):
 	self.bowl = bowl
 	lid = self.find_child("heater_spot_4")
 	lid.visible = false
+	self.bowl.reagent.process_context.set_action("action:HEAT", true)
 
 func remove_bowl(bowl):
 	if bowl == self.bowl:
+		self.bowl.reagent.process_context.set_action("action:HEAT", false)
 		self.bowl = null
 		lid.visible = true
 		

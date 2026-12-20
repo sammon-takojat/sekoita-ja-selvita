@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="LiquidDefinition" format=3 uid="uid://0olvmi836d5h"]
+
+[ext_resource type="Script" uid="uid://3b1ta6f5xusr" path="res://Scripts/Resources/liquid_definition.gd" id="1_mvidu"]
+
+[resource]
+script = ExtResource("1_mvidu")
+type = 2
+pH = 6.8
+density_g_per_ml = 0.99
+display_name = "Anisvesi"
+metadata/_custom_type_script = "uid://3b1ta6f5xusr"

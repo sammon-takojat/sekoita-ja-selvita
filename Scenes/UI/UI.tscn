@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://4fy8npx5n2ki" path="res://Assets/Images/Oraaliliuosohje.png" id="1_de23q"]
 [ext_resource type="Script" uid="uid://ddavlamcsdx1m" path="res://Scripts/UI/instructions.gd" id="3_b83rk"]
 [ext_resource type="Script" uid="uid://cg1ynmqcmsfwm" path="res://Scripts/UI/set_content.gd" id="4_b83rk"]
+[ext_resource type="Texture2D" uid="uid://cextx04vjm61" path="res://Assets/Images/sokerisiirappiohje.png" id="4_oqha6"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0c1kd"]
 bg_color = Color(0.14509805, 0.14509805, 0.14509805, 0.56078434)
@@ -50,7 +51,6 @@ grow_vertical = 2
 script = ExtResource("1_akgwn")
 
 [node name="Instructions" type="TextureRect" parent="." unique_id=1632823779]
-visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -65,6 +65,25 @@ grow_horizontal = 2
 grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
 texture = ExtResource("1_de23q")
+stretch_mode = 5
+script = ExtResource("3_b83rk")
+
+[node name="Sugarsyrup" type="TextureRect" parent="." unique_id=1452480252]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -297.0
+offset_top = -452.0
+offset_right = 297.0
+offset_bottom = 452.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.1, 1.1)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("4_oqha6")
 stretch_mode = 5
 script = ExtResource("3_b83rk")
 

@@ -1,14 +1,9 @@
 class_name PowderContainer
 extends RigidBody3D
 
-@export var content : String
+@export var powder_definition: PowderDefinition
+
 @export var initial_mass_g: float = 100.0
-@export var molar_mass: float = 40.0
-@export var density_g_per_ml: float = 1.0
-@export var is_base: bool = false
-@export var is_strong: bool = true
-@export var pka: float = 7.0
-@export var powder_color: Color = Color(0.85, 0.85, 0.85, 1.0)
 
 @export var MAX_FILL_ML: float = 250.0
 @export var EMPTY_MASS: float = 0.100
@@ -24,15 +19,18 @@ func _ready() -> void:
 	var powder := Powder.new()
 	powder.initialize(
 		initial_mass_g,
-		molar_mass,
-		density_g_per_ml,
-		is_base,
-		powder_color,
+		powder_definition.molar_mass,
+		powder_definition.density_g_per_ml,
+		powder_definition.is_base,
+		powder_definition.powder_color,
 		MAX_FILL_ML,
 		mesh,
-		is_strong,
-		pka
+		powder_definition.is_strong,
+		powder_definition.pka
 	)
+	
+	powder.definition = powder_definition
+	
 	reagent = powder
 	update_mass()
 
@@ -53,7 +51,7 @@ func add_reagent(
 	added_molar_mass: float,
 	added_density: float,
 	added_is_base: bool,
-	added_color: Color = powder_color
+	added_color: Color = Color.WHITE
 ) -> float:
 	var powder := reagent as Powder
 	if powder == null:

@@ -1,0 +1,70 @@
+[gd_resource type="Resource" script_class="LiquidProductDefinition" format=3 uid="uid://clplh4orioyi7"]
+
+[ext_resource type="Script" uid="uid://cqfvl2o7wvajs" path="res://Scripts/Resources/liquid_product_definition.gd" id="1_vw4pj"]
+[ext_resource type="Script" uid="uid://dbwb7uwi7nufo" path="res://Scripts/Resources/liquid_transition.gd" id="2_g5uj4"]
+[ext_resource type="Script" uid="uid://d3v6xcof63ek0" path="res://Scripts/Resources/conditions/transition_condition.gd" id="3_djx7s"]
+[ext_resource type="Script" uid="uid://cbn8583ka3woi" path="res://Scripts/Resources/conditions/quantity_condition.gd" id="4_phqyq"]
+[ext_resource type="Script" uid="uid://d3bn1hqqq4cc" path="res://Scripts/Resources/conditions/measurement_condition.gd" id="5_cddx0"]
+[ext_resource type="Resource" uid="uid://crwp4dupvpwmf" path="res://Scripts/Resources/ProductDefinitions/state_anise_finished.tres" id="6_sx0ll"]
+[ext_resource type="Resource" uid="uid://b2a2hthqv8rah" path="res://Scripts/Resources/ProductDefinitions/state_ammonanise_finished.tres" id="7_phqyq"]
+
+[sub_resource type="Resource" id="Resource_ajhrr"]
+script = ExtResource("4_phqyq")
+quantity_key = &"liquid:ANISE"
+target_amount = 22.9
+metadata/_custom_type_script = "uid://cbn8583ka3woi"
+
+[sub_resource type="Resource" id="Resource_hfpe6"]
+script = ExtResource("5_cddx0")
+measurement_key = &"total_mass_g"
+min_value = 98.0
+max_value = 102.0
+metadata/_custom_type_script = "uid://d3bn1hqqq4cc"
+
+[sub_resource type="Resource" id="Resource_g4c2s"]
+script = ExtResource("5_cddx0")
+measurement_key = &"ph"
+min_value = 3.8
+max_value = 4.5
+metadata/_custom_type_script = "uid://d3bn1hqqq4cc"
+
+[sub_resource type="Resource" id="Resource_i2pfi"]
+script = ExtResource("2_g5uj4")
+next_state = ExtResource("6_sx0ll")
+conditions = Array[ExtResource("3_djx7s")]([SubResource("Resource_ajhrr"), SubResource("Resource_hfpe6"), SubResource("Resource_g4c2s")])
+required_duration_s = 1.0
+metadata/_custom_type_script = "uid://dbwb7uwi7nufo"
+
+[sub_resource type="Resource" id="Resource_n5yki"]
+script = ExtResource("4_phqyq")
+quantity_key = &"liquid:AMMONANISE"
+target_amount = 2.3
+metadata/_custom_type_script = "uid://cbn8583ka3woi"
+
+[sub_resource type="Resource" id="Resource_pusej"]
+script = ExtResource("5_cddx0")
+measurement_key = &"total_mass_g"
+min_value = 98.0
+max_value = 102.0
+metadata/_custom_type_script = "uid://d3bn1hqqq4cc"
+
+[sub_resource type="Resource" id="Resource_446jo"]
+script = ExtResource("5_cddx0")
+measurement_key = &"ph"
+min_value = 3.8
+max_value = 4.5
+metadata/_custom_type_script = "uid://d3bn1hqqq4cc"
+
+[sub_resource type="Resource" id="Resource_1gw0d"]
+script = ExtResource("2_g5uj4")
+next_state = ExtResource("7_phqyq")
+conditions = Array[ExtResource("3_djx7s")]([SubResource("Resource_n5yki"), SubResource("Resource_pusej"), SubResource("Resource_446jo")])
+required_duration_s = 1.0
+metadata/_custom_type_script = "uid://dbwb7uwi7nufo"
+
+[resource]
+script = ExtResource("1_vw4pj")
+type = 7
+display_name = "Sokerisiirappi ja metyyliparabeeni"
+transitions = Array[ExtResource("2_g5uj4")]([SubResource("Resource_i2pfi"), SubResource("Resource_1gw0d")])
+metadata/_custom_type_script = "uid://cqfvl2o7wvajs"

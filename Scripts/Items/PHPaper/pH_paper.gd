@@ -5,6 +5,7 @@ class_name PH_Paper
 
 var shader : ShaderMaterial
 
+#gets shader material from exported mesh and sets params
 func _ready() -> void:
 	shader = mesh.material_overlay as ShaderMaterial
 	shader.set_shader_parameter("base_color", Color.DARK_ORANGE)

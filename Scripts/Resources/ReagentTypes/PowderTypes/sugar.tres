@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PowderDefinition" format=3 uid="uid://bbmyry6vjl3kx"]
+
+[ext_resource type="Script" uid="uid://chfangsejoxqc" path="res://Scripts/Resources/powder_definition.gd" id="1_1m4ri"]
+
+[resource]
+script = ExtResource("1_1m4ri")
+molar_mass = 342.3
+density_g_per_ml = 1.5899999999999999
+is_strong = false
+pka = 12.62
+powder_color = Color(1, 1, 1, 1)
+display_name = "Sokeri"
+metadata/_custom_type_script = "uid://chfangsejoxqc"

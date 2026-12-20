@@ -77,11 +77,10 @@ radius = 1.2102966
 
 [node name="Beaker" unique_id=76055100 node_paths=PackedStringArray("mesh") groups=["pickable"] instance=ExtResource("1_gceea")]
 script = ExtResource("2_tde1r")
-pH = 3.0
 fill_amount_ml = 25.0
 mesh = NodePath("Circle2")
 
-[node name="Circle" parent="." index="0" unique_id=825033561]
+[node name="Circle" parent="." index="0" unique_id=1249492450]
 surface_material_override/0 = SubResource("StandardMaterial3D_e7go6")
 
 [node name="Circle2" type="MeshInstance3D" parent="." index="1" unique_id=50160122]
